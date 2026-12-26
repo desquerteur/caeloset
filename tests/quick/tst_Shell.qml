@@ -1,0 +1,58 @@
+import QtQuick
+import QtTest
+
+TestCase {
+    name: "SettingsShell"
+    when: windowShown
+    property var app: null
+
+    function initTestCase() {
+        const component = Qt.createComponent(Qt.resolvedUrl("main.qml"))
+        compare(component.status, Component.Ready, component.errorString())
+        app = component.createObject(null)
+        verify(app !== null)
+        app.requestActivate()
+        tryCompare(app, "active", true)
+    }
+
+    function cleanupTestCase() {
+        if (app) app.destroy()
+    }
+
+    function visibleText(item, text) {
+        if (!item.visible) return false
+        if (item.text === text) return true
+        for (const child of item.children) {
+            if (visibleText(child, text)) return true
+        }
+        return false
+    }
+
+    function test_failureMessage() {
+        app.choose("system")
+        tryVerify(() => visibleText(app.contentItem, app.trText.error))
+        verify(app.state.detail.startsWith("fixture-"))
+        verify(!visibleText(app.contentItem, app.state.detail))
+    }
+
+    function test_navigation_data() {
+        return [{tag: "wide", width: 1100}, {tag: "drawer", width: 360}]
+    }
+
+    function test_navigation(data) {
+        app.width = data.width
+        app.choose("system")
+        tryCompare(app, "compact", data.width < 960)
+        keyClick(Qt.Key_F, Qt.ControlModifier)
+        tryVerify(() => app.activeFocusItem !== null &&
+                         app.activeFocusItem.Accessible.name === app.trText.search)
+        for (const key of [Qt.Key_D, Qt.Key_R, Qt.Key_I, Qt.Key_V]) keyClick(key)
+        tryVerify(() => app.query.toLowerCase() === "driv")
+        compare(app.results.length, 1)
+        keyClick(Qt.Key_Return)
+        tryVerify(() => app.page.id === "drivers")
+        compare(app.query, "")
+        verify(visibleText(app.contentItem, app.trText.planned))
+        verify(visibleText(app.contentItem, app.page[app.lang][0]))
+    }
+}

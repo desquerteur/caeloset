@@ -21,3 +21,10 @@ Use an isolated Linux environment with Rust 1.89 or newer (check resolved depend
 To exercise service detection without contacting the system bus, run `dbus-run-session -- env CAELOSET_PRIVATE_BUS_TEST=1 cargo test --locked -p caeloset-core private_bus_lists_only_requested_active_names -- --ignored` in the test environment. Confirm the test actually ran; this fixture does not test polkit.
 
 The helper is a separate, check-only prototype. Do not install its policy files on a daily-use system. No update, driver or RGB writes exist.
+
+## Additional isolated checks
+
+On an isolated Linux test machine as an unprivileged user, run:
+
+- `python3 -B tools/check_quick.py` with Qt Quick Test and the offscreen plugin installed. This loads the same QML file against a fake session bridge in a temporary directory. It checks the search field's accessible name and keyboard navigation at two widths, a synthetic error and whether a test marker reached the logs. It is not a screen reader or compositor test.
+- `cargo test --locked -p caeloset-helper -- --ignored --exact private_bus::private_authority_checks_the_actual_caller` with dbus-daemon available. The test runs two clients against the check-only method and an isolated mock authority on a newly spawned private bus. It never installs policy or starts the system service. Check that one test actually ran.

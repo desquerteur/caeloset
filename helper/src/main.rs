@@ -53,3 +53,6 @@ mod tests {
         assert!(granted(Some((true, false))));
     }
 }
+
+#[cfg(test)]
+mod private_bus;

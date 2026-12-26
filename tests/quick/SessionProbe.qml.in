@@ -1,0 +1,20 @@
+import QtQuick
+
+// Stand-in for the QML surface of the bridge, never imported by the application.
+QtObject {
+    property string snapshot: ""
+    property bool busy: false
+    property bool failed: false
+    readonly property var book: JSON.parse(@CATALOG@)
+    function catalog() { return JSON.stringify(book) }
+    function smoke() { return false }
+    function search(query) {
+        const text = query.toLowerCase()
+        return book.sections.filter(s => s.en[0].toLowerCase().includes(text))
+                   .map(s => s.id).join(",")
+    }
+    function refresh(full) {
+        failed = true
+        snapshot = JSON.stringify({ shell: false, detail: "@CANARY@" })
+    }
+}
