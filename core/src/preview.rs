@@ -4,6 +4,9 @@ use serde_json::Value;
 
 pub mod delivery;
 pub mod check;
+pub mod transfer;
+
+const PACKAGE_LIMIT: u64 = 268435456;
 
 pub const INDEX: &str = "https://api.github.com/repos/desquerteur/caeloset/releases?per_page=30";
 const BASE: &str = "https://github.com/desquerteur/caeloset/releases/download";
@@ -86,7 +89,7 @@ pub fn parse_metadata(bytes: &[u8], requested: Preview, installed: Preview) -> R
     {
         return Err(Error::WrongRelease);
     }
-    let size = value["size"].as_u64().filter(|n| (1..=268435456).contains(n))
+    let size = value["size"].as_u64().filter(|n| (1..=PACKAGE_LIMIT).contains(n))
         .ok_or(Error::InvalidManifest)?;
     let sha256 = value["sha256"].as_str().filter(|s| {
         s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())

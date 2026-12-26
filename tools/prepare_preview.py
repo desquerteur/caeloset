@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INPUTS = """Cargo.toml Cargo.lock LICENSE THIRD_PARTY.md
 app/Cargo.toml app/build.rs app/src/main.rs app/src/bridge.rs app/src/no_audio.cpp
 app/src/pulse.h app/qml/main.qml core/Cargo.toml core/catalog.json core/src/lib.rs
-core/src/audio.rs core/src/system.rs core/src/preview.rs core/src/preview/delivery.rs core/src/preview/check.rs helper/Cargo.toml
+core/src/audio.rs core/src/system.rs core/src/preview.rs core/src/preview/delivery.rs core/src/preview/check.rs core/src/preview/transfer.rs helper/Cargo.toml
 helper/src/main.rs helper/src/private_bus.rs packaging/preview/caeloset.desktop""".split()
 
 

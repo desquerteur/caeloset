@@ -179,17 +179,23 @@ mod tests {
             }
         }
         let check = || trust.package(dir.path(), target, installed);
-        assert!(check().is_ok());
+        let approved = check().unwrap();
+        let receive = || super::super::transfer::Inputs::from_stage(&dir, &approved)
+            .and_then(|input| input.receive(installed, target, &approved.sha256))
+            .map(|(_, metadata)| metadata);
+        assert_eq!(receive().unwrap(), approved);
         let file = dir.path().join(&package);
         let mut bytes = fs::read(&file).unwrap();
         bytes[0] ^= 1;
         fs::write(&file, &bytes).unwrap();
         assert_eq!(check(), Err(Failure::Untrusted));
+        assert_eq!(receive(), Err(Failure::Untrusted));
         fs::copy(base.join(&package), &file).unwrap();
         for name in [package.as_str(), MANIFEST] {
             let sig = format!("{name}.sig");
             fs::copy(base.join(format!("{name}.foreign.sig")), dir.path().join(&sig)).unwrap();
             assert_eq!(check(), Err(Failure::Untrusted));
+            assert_eq!(receive(), Err(Failure::Untrusted));
             fs::copy(base.join(&sig), dir.path().join(&sig)).unwrap();
         }
         assert!(check().is_ok());
