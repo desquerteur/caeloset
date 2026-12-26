@@ -85,7 +85,19 @@ ApplicationWindow {
         const found = win.results.indexOf("drivers") >= 0
         win.choose("drivers")
         const routed = win.page.id === "drivers" && heading.text === win.page[win.lang][0]
-        if (ready && found && routed) console.info("CAELOSET_STARTUP_OK")
+        let preferencesOk = true
+        if (win.state.fixture === "save") {
+            prefs.language = "de"
+            prefs.theme = 2
+            prefs.expert = true
+            prefs.sync()
+        }
+        if (win.state.fixture === "save" || win.state.fixture === "load") {
+            preferencesOk = win.lang === "de" && prefs.theme === 2 && prefs.expert &&
+                            heading.text === win.page.de[0]
+            if (preferencesOk) console.info("CAELOSET_PREFERENCES_OK", win.state.fixture)
+        }
+        if (ready && found && routed && preferencesOk) console.info("CAELOSET_STARTUP_OK")
         else console.error("CAELOSET_STARTUP_FAILED")
         Qt.quit()
     }

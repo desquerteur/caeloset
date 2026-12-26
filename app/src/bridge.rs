@@ -63,7 +63,11 @@ impl ffi::SessionProbe {
             let result = std::panic::catch_unwind(|| {
                 if isolated {
                     // The offscreen check never queries D-Bus, processes, sysfs or the user's palette.
-                    String::from(r#"{"isolated":true,"shell":false}"#)
+                    match std::env::var("CAELOSET_PREFERENCE_CHECK").as_deref() {
+                        Ok("save") => r#"{"isolated":true,"shell":false,"fixture":"save"}"#,
+                        Ok("load") => r#"{"isolated":true,"shell":false,"fixture":"load"}"#,
+                        _ => r#"{"isolated":true,"shell":false}"#,
+                    }.to_owned()
                 } else {
                     caeloset_core::inspect(full)
                 }
