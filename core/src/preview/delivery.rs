@@ -153,6 +153,7 @@ impl Trust {
             || String::from_utf8_lossy(&digest.stdout).split_ascii_whitespace().next() != Some(metadata.sha256.as_str()) {
             return Err(Failure::Integrity);
         }
+        super::package::verify_archive(&file, target)?;
         Ok(metadata)
     }
 }
