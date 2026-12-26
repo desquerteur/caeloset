@@ -14,6 +14,12 @@ Maintainers only: from a clean, reviewed checkout use Python 3.11+ and `python3 
 
 Inspect the built package, metadata, runtime dependencies, licence notices and file list independently. Only then use `python3 tools/prepare_preview.py 1 manifest PATH-TO-PACKAGE --en "Notes" --de "Hinweise"`. The tool records size and SHA-256, not trust or provenance. The reviewer must match the commit and package to the build record. Separate authorization and detached signatures on the package and exact manifest bytes are required. No signing keys belong in the build environment.
 
+## Disposable signature checks
+
+Only in an authorized throwaway guest, use a separately provisioned public keyring at `/etc/caeloset/preview/release.gpg` and a sibling `fingerprints` file (full primary then current signing subkey, one uppercase fingerprint per line). Both and their containing directories must be root-owned and not writable by group or others. Never put a private key in this environment.
+
+Provide the unsigned review inputs with separate signatures in `/var/lib/caeloset-trial`: `caeloset-preview.json` and `caeloset-preview-0.1.0preview.2-1-x86_64.pkg.tar.zst`, each with a matching `.sig` and an unrelated signer's `.foreign.sig`. As the unprivileged test user run `CAELOSET_SIGNED_TRIAL=1 cargo test --locked -p caeloset-core -- --ignored --exact preview::delivery::tests::signed_trial_artifacts`. Require one passing test, not zero. This exercises verification, not installation. No production trust or proof of an in-app upgrade follows from a fixture test.
+
 ## Development checks
 
 Use an isolated Linux environment with Rust 1.89 or newer (check resolved dependency requirements), Cargo, a C++17 compiler, shared libpulse with development headers and shared Qt 6.5+ development tools with Qt Core, Gui, Qml, Quick, Quick Controls, Layouts and QtCore QML imports. Prefer the current supported Qt 6 release. Python 3.11+ runs the source audit and UI test scripts. No helper installation is required to open the UI.

@@ -2,6 +2,8 @@
 //! The delivery layer must verify the signed manifest and downloaded artifact.
 use serde_json::Value;
 
+pub mod delivery;
+
 pub const INDEX: &str = "https://api.github.com/repos/desquerteur/caeloset/releases?per_page=30";
 const BASE: &str = "https://github.com/desquerteur/caeloset/releases/download";
 const PREFIX: &str = "0.1.0-preview.";
@@ -18,6 +20,14 @@ impl Preview {
 
     pub fn version(self) -> String {
         format!("{PREFIX}{}", self.0)
+    }
+
+    pub fn package_version(self) -> String {
+        format!("0.1.0preview.{}-1", self.0)
+    }
+
+    pub fn package_name(self) -> String {
+        format!("caeloset-preview-{}-x86_64.pkg.tar.zst", self.package_version())
     }
 
     pub fn manifest_url(self) -> String {
