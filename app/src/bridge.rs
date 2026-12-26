@@ -1,4 +1,5 @@
-use cxx_qt::Threading;
+use cxx_qt::{CxxQtType, Threading};
+use caeloset_core::preview::check::Update;
 use cxx_qt_lib::QString;
 use std::pin::Pin;
 
@@ -58,6 +59,12 @@ mod ffi {
         fn checkupdates(self: Pin<&mut Self>);
 
         #[qinvokable]
+        fn downloadupdate(self: Pin<&mut Self>);
+
+        #[qinvokable]
+        fn discardupdate(self: Pin<&mut Self>);
+
+        #[qinvokable]
         fn sound(self: Pin<&mut Self>);
 
         #[qinvokable]
@@ -85,6 +92,7 @@ pub struct ProbeState {
     scanning: bool,
     updateinfo: QString,
     checking: bool,
+    update: Update,
 }
 
 impl ffi::SessionProbe {
@@ -109,16 +117,39 @@ impl ffi::SessionProbe {
         QString::from(version.as_str())
     }
 
-    fn checkupdates(mut self: Pin<&mut Self>) {
+    fn checkupdates(self: Pin<&mut Self>) {
+        self.run_update(false);
+    }
+
+    fn downloadupdate(self: Pin<&mut Self>) {
+        self.run_update(true);
+    }
+
+    fn discardupdate(mut self: Pin<&mut Self>) {
+        if *self.checking() { return; }
+        self.as_mut().rust_mut().update = Update::Idle;
+        self.set_updateinfo(QString::default());
+    }
+
+    fn run_update(mut self: Pin<&mut Self>, download: bool) {
         if *self.checking() || self.smoke() { return; }
         let version = self.previewversion().to_string();
         if version.is_empty() { return; }
+        if download && !matches!(&self.rust().update, Update::Available(_)) { return; }
+        let previous = std::mem::take(&mut self.as_mut().rust_mut().update);
         self.as_mut().set_checking(true);
         let gui = self.qt_thread();
-        let launch = std::thread::Builder::new().name("preview-check".into()).spawn(move || {
-            let result = caeloset_core::preview::check::check(&version);
+        let launch = std::thread::Builder::new().name("preview-worker".into()).spawn(move || {
+            let result = if download {
+                previous.download(&version)
+            } else {
+                drop(previous);
+                Update::check(&version)
+            };
+            let report = result.report();
             let _ = gui.queue(move |mut probe| {
-                probe.as_mut().set_updateinfo(QString::from(result.as_str()));
+                probe.as_mut().rust_mut().update = result;
+                probe.as_mut().set_updateinfo(QString::from(report.as_str()));
                 probe.set_checking(false);
             });
         });

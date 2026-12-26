@@ -43,6 +43,39 @@ TestCase {
         app.choose("system")
     }
 
+    function test_downloadConsent() {
+        const mock = findChild(app, "mockProbe")
+        verify(mock !== null)
+        mock.revision = "0.1.0-preview.1"
+        app.choose("updates")
+        const offer = JSON.stringify({state: "available", version: "0.1.0-preview.2",
+                                      size: 1048576, en: "Fixture", de: "Beispiel"})
+        mock.updateinfo = offer
+        tryVerify(() => visibleText(app.contentItem, app.trText.downloadUpdate))
+        compare(mock.downloads, 0)
+        const button = (root, label) => {
+            if (!root.visible) return null
+            if (root.text === label && typeof root.clicked === "function") return root
+            for (const child of root.children) {
+                const match = button(child, label)
+                if (match) return match
+            }
+            return null
+        }
+        button(app.contentItem, app.trText.dismissUpdate).clicked()
+        compare(mock.downloads, 0)
+        compare(mock.updateinfo, "")
+        mock.updateinfo = offer
+        button(app.contentItem, app.trText.downloadUpdate).clicked()
+        compare(mock.downloads, 1)
+        tryVerify(() => visibleText(app.contentItem, app.trText.updateStates.staged))
+        verify(!visibleText(app.contentItem, app.trText.downloadUpdate))
+        button(app.contentItem, app.trText.discardUpdate).clicked()
+        compare(mock.updateinfo, "")
+        mock.revision = ""
+        app.choose("system")
+    }
+
     function test_soundSnapshot() {
         app.choose("sound")
         tryVerify(() => visibleText(app.contentItem, "Virtual A"))

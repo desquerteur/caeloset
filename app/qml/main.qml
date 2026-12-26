@@ -381,13 +381,25 @@ ApplicationWindow {
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
-                    visible: !probe.checking && win.updateData.state === "available"
+                    visible: !probe.checking && (win.updateData.state === "available"
+                        || win.updateData.state === "staged")
                     Field {
                         caption: win.trText.offeredVersion
                         value: (win.updateData.version || "") + " · "
                             + Number((win.updateData.size || 0) / 1048576).toLocaleString(Qt.locale(win.lang), "f", 1) + " MiB"
                     }
                     Copy { text: win.updateData[win.lang] || "" }
+                    Action {
+                        Layout.fillWidth: true
+                        visible: win.updateData.state === "available"
+                        text: win.trText.downloadUpdate
+                        onClicked: probe.downloadupdate()
+                    }
+                    Action {
+                        Layout.fillWidth: true
+                        text: win.updateData.state === "staged" ? win.trText.discardUpdate : win.trText.dismissUpdate
+                        onClicked: probe.discardupdate()
+                    }
                 }
             }
             Tile {

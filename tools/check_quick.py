@@ -51,7 +51,7 @@ def main():
         if canary in run.stdout:
             raise SystemExit("FAIL: fixture detail reached Qt logs; output withheld.")
         print(run.stdout.replace(directory, "<profile>"), end="")
-        required = ("test_developmentBuild()", "test_soundSnapshot()", "test_deviceSummary()", "test_failureMessage()", "test_navigation(wide)", "test_navigation(drawer)")
+        required = ("test_downloadConsent()", "test_developmentBuild()", "test_soundSnapshot()", "test_deviceSummary()", "test_failureMessage()", "test_navigation(wide)", "test_navigation(drawer)")
         passed = [line for line in run.stdout.splitlines() if line.startswith("PASS")]
         if run.returncode or not all(any(name in line for line in passed) for name in required):
             raise SystemExit("FAIL: Qt Quick checks missing or unsuccessful.")

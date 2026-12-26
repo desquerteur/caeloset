@@ -6,7 +6,18 @@ QtObject {
     property bool busy: false
     property bool checking: false
     property string updateinfo: ""
-    function previewversion() { return "" }
+    objectName: "mockProbe"
+    property string revision: ""
+    property int downloads: 0
+    function previewversion() { return revision }
+    function downloadupdate() {
+        const offer = JSON.parse(updateinfo)
+        if (offer.state !== "available") throw new Error("Missing offer")
+        downloads++
+        offer.state = "staged"
+        updateinfo = JSON.stringify(offer)
+    }
+    function discardupdate() { updateinfo = "" }
     function checkupdates() { throw new Error("Unexpected network request") }
     property bool scanning: false
     property string audio: ""

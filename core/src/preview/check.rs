@@ -59,7 +59,7 @@ fn offer(current: Preview) -> Result<Option<Metadata>> {
 
 /// Re-fetch metadata after consent and compare the entire approved offer, not just its tag.
 /// Output is private staging, not authorization to install or pass a user path to root.
-pub fn stage(version: &str, approved: &Metadata) -> Result<Scratch> {
+fn stage(version: &str, approved: &Metadata) -> Result<Scratch> {
     let current = installed(version)?;
     let trust = Trust::installed()?;
     let temp = Scratch::new()?;
@@ -77,17 +77,74 @@ pub fn stage(version: &str, approved: &Metadata) -> Result<Scratch> {
     Ok(temp)
 }
 
-pub fn check(version: &str) -> String {
-    let report = match installed(version).and_then(offer) {
-        Ok(Some(update)) => json!({
-            "state":"available", "version":update.version.version(), "size":update.size,
-            "en":update.notes_en, "de":update.notes_de,
-        }),
-        Ok(None) => json!({"state":"current"}),
-        Err(Failure::Unsupported) => json!({"state":"unsupported"}),
-        Err(Failure::Network) => json!({"state":"network"}),
-        Err(Failure::Unavailable) => json!({"state":"unavailable"}),
-        Err(_) => json!({"state":"untrusted"}),
-    };
-    report.to_string()
+/// Only the Rust worker can create a pending offer. QML receives display data,
+/// never an input path, URL, signer selection or a way to select another target.
+#[derive(Default)]
+pub enum Update {
+    #[default]
+    Idle,
+    Current,
+    Available(Metadata),
+    Staged(Metadata, Scratch),
+    Failed(Failure),
+}
+
+impl Update {
+    pub fn check(version: &str) -> Self {
+        match installed(version).and_then(offer) {
+            Ok(Some(update)) => Self::Available(update),
+            Ok(None) => Self::Current,
+            Err(error) => Self::Failed(error),
+        }
+    }
+
+    pub fn download(self, version: &str) -> Self {
+        self.download_with(|approved| stage(version, approved))
+    }
+
+    fn download_with(self, run: impl FnOnce(&Metadata) -> Result<Scratch>) -> Self {
+        let Self::Available(approved) = self else { return self };
+        match run(&approved) {
+            Ok(dir) => Self::Staged(approved, dir),
+            Err(error) => Self::Failed(error),
+        }
+    }
+
+    pub fn report(&self) -> String {
+        match self {
+            Self::Idle => json!({}),
+            Self::Current => json!({"state":"current"}),
+            Self::Available(update) | Self::Staged(update, _) => json!({
+                "state": if matches!(self, Self::Available(_)) { "available" } else { "staged" },
+                "version":update.version.version(), "size":update.size,
+                "en":update.notes_en, "de":update.notes_de,
+            }),
+            Self::Failed(Failure::Unsupported) => json!({"state":"unsupported"}),
+            Self::Failed(Failure::Network) => json!({"state":"network"}),
+            Self::Failed(Failure::Unavailable) => json!({"state":"unavailable"}),
+            Self::Failed(_) => json!({"state":"untrusted"}),
+        }.to_string()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn download_consumes_only_the_pending_offer() {
+        let update = Update::Available(Metadata {
+            version: Preview(2), size: 12, sha256: "a".repeat(64),
+            notes_en: "Example".into(), notes_de: "Beispiel".into(),
+        });
+        let result = update.download_with(|pinned| {
+            assert_eq!(pinned.version, Preview(2));
+            assert_eq!(pinned.sha256, "a".repeat(64));
+            Err(Failure::Integrity)
+        });
+        assert_eq!(result.report(), r#"{"state":"untrusted"}"#);
+        for state in [Update::Idle, Update::Current, result] {
+            let _ = state.download_with(|_| panic!("no offer"));
+        }
+    }
 }

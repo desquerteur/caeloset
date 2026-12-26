@@ -14,7 +14,7 @@ Maintainers only: from a clean, reviewed checkout use Python 3.11+ and `python3 
 
 Inspect the built package, metadata, runtime dependencies, licence notices and file list independently. Only then use `python3 tools/prepare_preview.py 1 manifest PATH-TO-PACKAGE --en "Notes" --de "Hinweise"`. The tool records size and SHA-256, not trust or provenance. The reviewer must match the commit and package to the build record. Separate authorization and detached signatures on the package and exact manifest bytes are required. No signing keys belong in the build environment.
 
-Managed preview builds can check for updates on request. Only the matching pacman-owned executable is eligible. The check contacts GitHub’s public release index and, for a candidate, retrieves the manifest and detached signature over HTTPS. No installer is connected yet. A development checkout has no update channel.
+Managed preview builds can check for updates on request. Only the matching pacman-owned executable is eligible. The check contacts GitHub’s public release index and, for a candidate, retrieves the manifest and detached signature over HTTPS. Choose **Download and verify** to retrieve the package separately. The app checks the same offer again, then verifies the package signature, size and digest in temporary storage. After verification, discard the download, check again or exit normally to remove it. Interrupting a transfer by terminating the process can leave temporary files behind. No installer is connected yet. A development checkout has no update channel.
 
 ## Disposable signature checks
 

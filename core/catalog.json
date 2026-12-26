@@ -277,13 +277,17 @@
     "previewSource": "Preview channel: GitHub Releases · desquerteur/caeloset",
     "checkUpdates": "Check for CaeloSet updates",
     "offeredVersion": "Available version",
+    "downloadUpdate": "Download and verify",
+    "dismissUpdate": "Not now",
+    "discardUpdate": "Discard download",
     "updateStates": {
       "unsupported": "This copy is not a managed preview. Updates are unavailable here.",
       "network": "Could not reach the release service. Check your connection and try again.",
       "untrusted": "Could not verify the update or the trusted signer. Nothing was installed.",
       "unavailable": "Could not run the update tools. Check the preview installation.",
       "current": "No newer preview found.",
-      "available": "Release information verified. Installation is not available in this build."
+      "available": "Release information verified. Downloading will not install the package.",
+      "staged": "Package verified. Installation is not available yet. Checking again or closing the app discards the download."
     }
   },
   "de": {
@@ -341,13 +345,17 @@
     "previewSource": "Vorschaukanal: GitHub Releases · desquerteur/caeloset",
     "checkUpdates": "Nach CaeloSet-Updates suchen",
     "offeredVersion": "Verfügbare Version",
+    "downloadUpdate": "Herunterladen und prüfen",
+    "dismissUpdate": "Jetzt nicht",
+    "discardUpdate": "Download löschen",
     "updateStates": {
       "unsupported": "Diese Kopie ist keine verwaltete Vorschau. Updates sind hier nicht verfügbar.",
       "network": "Der Update-Dienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
       "untrusted": "Das Update oder der Signaturschlüssel konnte nicht bestätigt werden. Es wurde nichts installiert.",
       "unavailable": "Die Update-Werkzeuge konnten nicht gestartet werden. Prüfe die Installation der Vorschau.",
       "current": "Keine neuere Vorschau gefunden.",
-      "available": "Versionshinweise geprüft. Die Installation ist in diesem Build noch nicht verfügbar."
+      "available": "Versionshinweise geprüft. Beim Download wird das Paket nicht installiert.",
+      "staged": "Paket geprüft. Eine Installation ist noch nicht möglich. Eine erneute Suche oder das Schließen der App löscht den Download."
     }
   }
 }
