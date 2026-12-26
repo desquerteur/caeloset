@@ -22,6 +22,10 @@ Only in an authorized throwaway guest, use a separately provisioned public keyri
 
 Provide the unsigned review inputs with separate signatures in `/var/lib/caeloset-trial`: `caeloset-preview.json` and `caeloset-preview-0.1.0preview.2-1-x86_64.pkg.tar.zst`, each with a matching `.sig` and an unrelated signer's `.foreign.sig`. As the unprivileged test user run `CAELOSET_SIGNED_TRIAL=1 cargo test --locked -p caeloset-core -- --ignored --exact preview::delivery::tests::signed_trial_artifacts`. Require one passing test, not zero. This exercises verification, not installation. No production trust or proof of an in-app upgrade follows from a fixture test.
 
+### Transaction contract (mock only)
+
+Run `python3 -B tests/test_preview_transaction.py` for the expected same-transaction behavior. The fixture never launches pacman. It requires the same locked handle, original sender, exact package, versions, digest and explicit confirmation. A changed plan, another transaction, lost authorization, disconnect or timeout must cancel. A separate printout, a terminal prompt or a hook alone does not establish this contract. No production backend has been approved.
+
 ### Preview transition trial
 
 In a separately approved disposable guest only, keep private keys outside the guest. Obtain both source revisions and executable hashes from independent review, not the installed files. Set `CAELOSET_SIGNED_TRIAL=1`. After installing the signed first build and running `python3 tools/check_upgrade.py save`, run `python3 tools/check_preview_transition.py baseline COMMIT_A BINARY_SHA256_A`. Preserve the baseline independently. The following steps require the real app and approved installer; they are not yet runnable as a complete trial.
