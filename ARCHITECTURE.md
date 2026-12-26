@@ -66,6 +66,12 @@ Default checks then prompt; manual and opt-in automation are separate policies. 
 
 See the [polkit authorization interface](https://polkit.pages.freedesktop.org/polkit/eggdbus-interface-org.freedesktop.PolicyKit1.Authority.html). The Phase 1 probe has one action and no cache: its private-bus test checks the actual caller on every request. It cannot establish expiry, reconnect or cross-action behavior. Before introducing a cache or another action, test expiry and reconnect and prove that always-auth actions cannot reuse an authorization from a different action.
 
+## Playback mixer
+
+Prefer the asynchronous [libpulse client for PipeWire’s Pulse server](https://pipewire.pages.freedesktop.org/pipewire/page_module_protocol_pulse.html) for the initial adapter. Use [sink inputs](https://freedesktop.org/software/pulseaudio/doxygen/structpa__sink__input__info.html), not process IDs, capture streams or output devices. Keep distinct streams separate even if application labels match. An unavailable server is not an empty mixer.
+
+Invalidate stream keys on removal and connection reset. Reject stale or read-only requests, scale [channel volumes](https://github.com/pulseaudio/pulseaudio/blob/master/src/pulse/volume.h) together, and never unmute implicitly. A gain of zero loses relative balance; raising an all-zero stream uses equal levels. A server index is not an atomic identity guarantee: do not retry by name or on a new connection. Read back the live state before confirming. Validate against two playback clients and virtual sinks in an isolated session before exposing controls.
+
 ## Device summary
 
 Read the display name from [os-release](https://man.archlinux.org/man/os-release.5.en) without executing it. Prefer the local file and consult the vendor file only when absent. Use the first [x86 model name](https://github.com/torvalds/linux/blob/master/arch/x86/kernel/cpu/proc.c), [MemTotal](https://docs.kernel.org/filesystems/proc.html) (usable RAM, not installed capacity), and [kernel release](https://docs.kernel.org/admin-guide/sysctl/kernel.html#osrelease-ostype-version). Unsupported labels, missing fields and read failures stay unavailable. Collect neither hardware serials nor host names.

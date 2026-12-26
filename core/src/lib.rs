@@ -1,4 +1,5 @@
 //! Qt-independent catalogue and read-only session evidence.
+pub mod audio;
 mod system;
 
 use serde_json::{json, Value};
