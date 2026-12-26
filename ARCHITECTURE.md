@@ -64,7 +64,11 @@ Before writing, capture live outputs and affected files independently of Monique
 
 Default checks then prompt; manual and opt-in automation are separate policies. Check important distro news, storage including boot space, package database locks and recovery support. Show a resolved plan/size/reboot hints; stop for intervention notices or unexpected prompts. Never partial-upgrade or delete locks automatically. AUR packages are community software: reviewed build files/diffs, build as regular user, keep privileged installation distinct. Show snapshot limits before applying; delegate disruptive rollback to distro recovery until validated.
 
-See the [polkit authorization interface](https://polkit.pages.freedesktop.org/polkit/eggdbus-interface-org.freedesktop.PolicyKit1.Authority.html). Phase 1 must explicitly test cache expiry/reconnect and prove that always-auth actions cannot reuse an authorization from a different action.
+See the [polkit authorization interface](https://polkit.pages.freedesktop.org/polkit/eggdbus-interface-org.freedesktop.PolicyKit1.Authority.html). The Phase 1 probe has one action and no cache: its private-bus test checks the actual caller on every request. It cannot establish expiry, reconnect or cross-action behavior. Before introducing a cache or another action, test expiry and reconnect and prove that always-auth actions cannot reuse an authorization from a different action.
+
+## Device summary
+
+Read the display name from [os-release](https://man.archlinux.org/man/os-release.5.en) without executing it. Prefer the local file and consult the vendor file only when absent. Use the first [x86 model name](https://github.com/torvalds/linux/blob/master/arch/x86/kernel/cpu/proc.c), [MemTotal](https://docs.kernel.org/filesystems/proc.html) (usable RAM, not installed capacity), and [kernel release](https://docs.kernel.org/admin-guide/sysctl/kernel.html#osrelease-ostype-version). Unsupported labels, missing fields and read failures stay unavailable. Collect neither hardware serials nor host names.
 
 ## Updating CaeloSet itself (Phase 3)
 

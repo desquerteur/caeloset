@@ -1,4 +1,6 @@
 //! Qt-independent catalogue and read-only session evidence.
+mod system;
+
 use serde_json::{json, Value};
 use std::env;
 use std::fs::{self, OpenOptions};
@@ -138,12 +140,8 @@ pub fn inspect(full: bool) -> String {
     let mut snapshot = json!({"desktop":desktop, "session":session, "shell":running, "colours":colours});
     if full {
         snapshot["services"] = json!(services());
-        let battery = fs::read_dir("/sys/class/power_supply").ok().map(|entries| {
-            entries.flatten().any(|dev| {
-                fs::read_to_string(dev.path().join("type")).is_ok_and(|s| s.trim() == "Battery")
-            })
-        });
-        snapshot["battery"] = json!(battery);
+        snapshot["device"] = system::overview();
+        snapshot["battery"] = json!(system::battery());
     }
     snapshot.to_string()
 }
@@ -173,6 +171,7 @@ mod tests {
     fn search_is_bilingual_and_stable() {
         for (term, id) in [(" Device MANAGER ", "drivers"), ("Geräte-Manager", "drivers"),
             ("Lautstärke pro App","sound"), ("Eingabesprache","input"), ("autostart","apps"),
+            ("Arbeitsspeicher", "system"), ("processor", "system"),
             ("OpenRGB","personalisation"), ("keyboard layout","input"),
             ("CaeloSet aktualisieren", "updates"), ("in-app update", "updates")] {
             assert!(search(term).iter().any(|x| x == id), "{term}");

@@ -28,6 +28,14 @@ TestCase {
         return false
     }
 
+    function test_deviceSummary() {
+        app.choose("system")
+        tryVerify(() => visibleText(app.contentItem, "Fixture Linux"))
+        verify(visibleText(app.contentItem, "Example CPU"))
+        verify(visibleText(app.contentItem, app.lang === "de" ? "8,0 GiB" : "8.0 GiB"))
+        verify(visibleText(app.contentItem, app.trText.unavailable))
+    }
+
     function test_failureMessage() {
         app.choose("system")
         tryVerify(() => visibleText(app.contentItem, app.trText.error))

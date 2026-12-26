@@ -25,6 +25,7 @@ ApplicationWindow {
     readonly property var page: book.sections[current]
     readonly property var results: probe.search(query).split(",").filter(id => id.length > 0)
     property var state: ({})
+    readonly property var device: state.device || ({})
     property var scheme: null
     readonly property var livePalette: prefs.theme === 0 && state.shell ? scheme : null
     readonly property bool dark: prefs.theme === 2 ||
@@ -288,6 +289,15 @@ ApplicationWindow {
             }
             Tile {
                 visible: win.page.id === "system"
+                Field { caption: win.trText.os; value: win.device.os || win.trText.unavailable }
+                Field { caption: win.trText.cpu; value: win.device.cpu || win.trText.unavailable }
+                Field {
+                    caption: win.trText.memory
+                    value: win.device.memoryKiB > 0
+                        ? Number(win.device.memoryKiB / 1048576).toLocaleString(Qt.locale(win.lang), "f", 1) + " GiB"
+                        : win.trText.unavailable
+                }
+                Field { caption: win.trText.kernel; value: win.device.kernel || win.trText.unavailable }
                 Field { caption: win.trText.desktop; value: win.state.desktop || win.trText.unknown }
                 Field { caption: win.trText.shell; value: win.state.shell ? "Caelestia" : win.trText.no }
                 Field {
@@ -298,13 +308,14 @@ ApplicationWindow {
                 Field {
                     visible: prefs.expert
                     caption: win.trText.services
-                    value: win.state.services && win.state.services.length
-                        ? win.state.services.join(", ") : win.trText.no
+                    value: !Array.isArray(win.state.services) ? win.trText.unavailable
+                        : win.state.services.length ? win.state.services.join(", ") : win.trText.noneDetected
                 }
                 Field {
                     visible: prefs.expert
                     caption: win.trText.battery
-                    value: win.state.battery ? win.trText.installed : win.trText.no
+                    value: win.state.battery === true ? win.trText.installed
+                        : win.state.battery === false ? win.trText.no : win.trText.unavailable
                 }
                 Copy { visible: probe.failed; text: win.trText.error }
                 Action {
@@ -351,7 +362,10 @@ ApplicationWindow {
             Tile {
                 visible: win.page.id !== "preferences"
                 Copy { text: win.trText.planned; color: win.accent; font.weight: Font.DemiBold }
-                Copy { text: win.page[win.lang][1]; font.pixelSize: 16 }
+                Copy {
+                    text: win.page.id === "system" ? win.trText.remainingSystem : win.page[win.lang][1]
+                    font.pixelSize: 16
+                }
                 Copy { text: win.trText.notice; color: win.sub }
                 Action {
                     visible: win.page.id !== "system"

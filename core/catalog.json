@@ -15,7 +15,7 @@
         "System",
         "Geräteinfos, Energie, Akku, Standby, Benachrichtigungen"
       ],
-      "tags": "power supply netzteil ruhezustand energieoptionen"
+      "tags": "power supply netzteil ruhezustand energieoptionen cpu processor prozessor ram memory arbeitsspeicher kernel operating system betriebssystem about pc info"
     },
     {
       "id": "connections",
@@ -254,7 +254,14 @@
     "searchHint": "Search also understands German terms.",
     "back": "Back to overview",
     "services": "Running system services",
-    "battery": "Battery device"
+    "battery": "Battery device",
+    "os": "Operating system",
+    "cpu": "Processor",
+    "memory": "Usable memory",
+    "kernel": "Kernel release",
+    "unavailable": "Unavailable",
+    "noneDetected": "None detected",
+    "remainingSystem": "Power, sleep and notification controls"
   },
   "de": {
     "search": "Einstellung suchen",
@@ -288,6 +295,13 @@
     "searchHint": "Die Suche versteht auch englische Begriffe.",
     "back": "Zurück zur Übersicht",
     "services": "Laufende Systemdienste",
-    "battery": "Akkugerät"
+    "battery": "Akkugerät",
+    "os": "Betriebssystem",
+    "cpu": "Prozessor",
+    "memory": "Nutzbarer Arbeitsspeicher",
+    "kernel": "Kernel-Version",
+    "unavailable": "Nicht verfügbar",
+    "noneDetected": "Keine erkannt",
+    "remainingSystem": "Energie, Standby und Benachrichtigungen einstellen"
   }
 }

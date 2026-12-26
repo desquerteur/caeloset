@@ -1,6 +1,6 @@
 # CaeloSet
 
-Native settings for CachyOS, targeting Hyprland and Caelestia first. MIT. This is a **Phase 1 source preview**, not an installer. The app started offscreen on Ubuntu and CachyOS Server. The target Hyprland desktop, Caelestia integration and real hardware remain untested. See the [implementation record](FEATURES.md), [architecture](ARCHITECTURE.md), [style](style.md), [roadmap](ROADMAP.md) and [dependency inventory](THIRD_PARTY.md).
+Native settings for CachyOS, targeting Hyprland and Caelestia first. MIT. This is a **Phase 2 source preview**, not an installer. The app started offscreen on Ubuntu and CachyOS Server. The target Hyprland desktop, Caelestia integration and real hardware remain untested. See the [implementation record](FEATURES.md), [architecture](ARCHITECTURE.md), [style](style.md), [roadmap](ROADMAP.md) and [dependency inventory](THIRD_PARTY.md).
 
 The Qt Quick interface connects to a Rust core through CXX-Qt. The preview includes bilingual navigation and search. Most settings are still planned. This is an independent community project, not an official CachyOS or Caelestia product.
 

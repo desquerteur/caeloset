@@ -15,6 +15,9 @@ QtObject {
     }
     function refresh(full) {
         failed = true
-        snapshot = JSON.stringify({ shell: false, detail: "@CANARY@" })
+        snapshot = JSON.stringify({
+            shell: false, detail: "@CANARY@", services: null, battery: null,
+            device: {os: "Fixture Linux", cpu: "Example CPU", memoryKiB: 8388608, kernel: null}
+        })
     }
 }
