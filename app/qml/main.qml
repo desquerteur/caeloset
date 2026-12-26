@@ -103,7 +103,7 @@ ApplicationWindow {
         if (compact) drawer.open()
         else side.find()
     }
-    Shortcut { sequence: StandardKey.Find; onActivated: win.findSetting() }
+    Shortcut { sequences: [StandardKey.Find]; onActivated: win.findSetting() }
     onCompactChanged: if (!compact) drawer.close()
 
     component Copy: Label {

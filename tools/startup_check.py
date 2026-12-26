@@ -43,6 +43,7 @@ def main():
             raise SystemExit("FAIL: startup marker missing or repeated")
         errors = ("CAELOSET_STARTUP_FAILED", "ReferenceError", "TypeError",
                   "Binding loop", "is not a type", "Cannot assign", "Failed to load",
+                  "Only binding to one of multiple key bindings",
                   "Unable to assign", "module is not installed")
         if any(message in run.stdout for message in errors):
             raise SystemExit("FAIL: Qt runtime diagnostic; review output.")
