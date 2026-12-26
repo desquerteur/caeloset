@@ -2,11 +2,38 @@ use cxx_qt::Threading;
 use cxx_qt_lib::QString;
 use std::pin::Pin;
 
+#[cfg(test)]
+mod tests {
+    use super::ffi;
+    use serde_json::Value;
+
+    #[test]
+    #[ignore = "requires an isolated local Pulse socket with two virtual sinks and two clients"]
+    fn virtual_inventory() {
+        assert_eq!(std::env::var("CAELOSET_AUDIO_FIXTURE").as_deref(), Ok("1"));
+        let data: Value = serde_json::from_str(&ffi::pulse_snapshot()).unwrap();
+        assert_eq!(data["ready"], true);
+        let outputs = data["outputs"].as_array().unwrap();
+        let streams = data["streams"].as_array().unwrap();
+        assert_eq!(outputs.len(), 2);
+        assert!(data["inputs"].as_array().unwrap().is_empty());
+        assert_eq!(outputs.iter().filter(|row| row["primary"] == true).count(), 1);
+        for name in ["CaeloSetA", "CaeloSetB"] {
+            assert!(outputs.iter().any(|row| row["label"] == name));
+        }
+        for name in ["PlayerA", "PlayerB"] {
+            assert!(streams.iter().any(|row| row["label"] == name && row["level"].is_number()));
+        }
+    }
+}
+
 #[cxx_qt::bridge]
 mod ffi {
     unsafe extern "C++" {
         include!("cxx-qt-lib/qstring.h");
         type QString = cxx_qt_lib::QString;
+        include!("caeloset/pulse.h");
+        fn pulse_snapshot() -> String;
     }
 
     extern "RustQt" {
@@ -15,10 +42,15 @@ mod ffi {
         #[qproperty(QString, snapshot)]
         #[qproperty(bool, busy)]
         #[qproperty(bool, failed)]
+        #[qproperty(QString, audio)]
+        #[qproperty(bool, scanning)]
         type SessionProbe = super::ProbeState;
 
         #[qinvokable]
         fn catalog(&self) -> QString;
+
+        #[qinvokable]
+        fn sound(self: Pin<&mut Self>);
 
         #[qinvokable]
         fn smoke(&self) -> bool;
@@ -38,6 +70,8 @@ pub struct ProbeState {
     snapshot: QString,
     busy: bool,
     failed: bool,
+    audio: QString,
+    scanning: bool,
 }
 
 impl ffi::SessionProbe {
@@ -52,6 +86,23 @@ impl ffi::SessionProbe {
     fn smoke(&self) -> bool {
         std::env::var("CAELOSET_STARTUP_CHECK").as_deref() == Ok("1")
             && std::env::var("QT_QPA_PLATFORM").as_deref() == Ok("offscreen")
+    }
+
+    fn sound(mut self: Pin<&mut Self>) {
+        if *self.scanning() || self.smoke() { return; }
+        self.as_mut().set_scanning(true);
+        let gui = self.qt_thread();
+        let launch = std::thread::Builder::new().name("audio-probe".into()).spawn(move || {
+            let data = ffi::pulse_snapshot();
+            let _ = gui.queue(move |mut probe| {
+                probe.as_mut().set_audio(QString::from(data.as_str()));
+                probe.set_scanning(false);
+            });
+        });
+        if launch.is_err() {
+            self.as_mut().set_audio(QString::from("{}"));
+            self.set_scanning(false);
+        }
     }
 
     fn refresh(mut self: Pin<&mut Self>, full: bool) {

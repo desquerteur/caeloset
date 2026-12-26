@@ -10,7 +10,7 @@ The first installable build and subsequent versions will appear under [GitHub Re
 
 ## Development checks
 
-Use an isolated Linux environment with Rust 1.89 or newer (check resolved dependency requirements), Cargo, a C++17 compiler and shared Qt 6.5+ development tools with Qt Core, Gui, Qml, Quick, Quick Controls, Layouts and QtCore QML imports. Prefer the current supported Qt 6 release. Python 3.11+ runs the source audit and UI test scripts. No helper installation is required to open the UI.
+Use an isolated Linux environment with Rust 1.89 or newer (check resolved dependency requirements), Cargo, a C++17 compiler, shared libpulse with development headers and shared Qt 6.5+ development tools with Qt Core, Gui, Qml, Quick, Quick Controls, Layouts and QtCore QML imports. Prefer the current supported Qt 6 release. Python 3.11+ runs the source audit and UI test scripts. No helper installation is required to open the UI.
 
 1. Run `python3 tools/check_sources.py` for catalogue, manifest, policy and reference checks.
 2. Use the committed `Cargo.lock` for repeatable dependency resolution. Run `cargo deny check licenses` using cargo-deny; inspect native libraries and plugins separately.
@@ -21,6 +21,10 @@ Use an isolated Linux environment with Rust 1.89 or newer (check resolved depend
 To exercise service detection without contacting the system bus, run `dbus-run-session -- env CAELOSET_PRIVATE_BUS_TEST=1 cargo test --locked -p caeloset-core private_bus_lists_only_requested_active_names -- --ignored` in the test environment. Confirm the test actually ran; this fixture does not test polkit.
 
 The helper is a separate, check-only prototype. Do not install its policy files on a daily-use system. No update, driver or RGB writes exist.
+
+## Sound inventory development
+
+The Sound page reads the local Unix socket under the session runtime directory on demand. A development test requires a disposable, unprivileged session with no physical audio devices, two virtual outputs described as `CaeloSetA` and `CaeloSetB`, no non-monitor inputs and two active playback clients named `PlayerA` and `PlayerB`. Only in that environment, run `CAELOSET_AUDIO_FIXTURE=1 cargo test --locked -p caeloset -- --ignored --exact bridge::tests::virtual_inventory` and check that one test ran. This tests the read adapter, not routing or volume changes.
 
 ## Additional isolated checks
 

@@ -26,6 +26,7 @@ ApplicationWindow {
     readonly property var results: probe.search(query).split(",").filter(id => id.length > 0)
     property var state: ({})
     readonly property var device: state.device || ({})
+    readonly property var audioData: probe.audio ? JSON.parse(probe.audio) : ({})
     property var scheme: null
     readonly property var livePalette: prefs.theme === 0 && state.shell ? scheme : null
     readonly property bool dark: prefs.theme === 2 ||
@@ -107,6 +108,7 @@ ApplicationWindow {
         const index = book.sections.findIndex(section => section.id === id)
         if (index < 0) return
         current = index
+        if (id === "sound") probe.sound()
         query = ""
         if (drawer.opened) drawer.close()
         body.contentY = 0
@@ -198,7 +200,7 @@ ApplicationWindow {
                 rightPadding: 12
                 text: section ? section[win.lang][0] : ""
                 Accessible.name: text
-                Accessible.description: modelData === "system" || modelData === "preferences"
+                Accessible.description: ["system", "preferences", "sound"].includes(modelData)
                     ? "" : win.trText.planned
                 onClicked: win.choose(modelData)
                 background: Rectangle {
@@ -256,6 +258,33 @@ ApplicationWindow {
         spacing: 4
         Copy { text: parent.caption; color: win.sub }
         Copy { text: parent.value; font.pixelSize: 16; font.weight: Font.DemiBold }
+    }
+
+    component AudioGroup: ColumnLayout {
+        required property string title
+        required property var rows
+        required property bool playback
+        Layout.fillWidth: true
+        spacing: 12
+        Copy { text: parent.title; font.pixelSize: 22; font.weight: Font.DemiBold }
+        Copy {
+            visible: parent.rows.length === 0
+            text: parent.playback ? win.trText.audioEmpty : win.trText.noneDetected
+            color: win.sub
+        }
+        Repeater {
+            model: parent.rows
+            delegate: Field {
+                required property var modelData
+                caption: modelData.label || (parent.playback ? win.trText.unknownApp : win.trText.unknown)
+                value: [
+                    modelData.primary ? win.trText.defaultDevice : "",
+                    modelData.level >= 0 ? modelData.level + "%" : win.trText.unavailable,
+                    modelData.muted ? win.trText.muted : "",
+                    modelData.paused ? win.trText.paused : ""
+                ].filter(part => part.length).join(" · ")
+            }
+        }
     }
 
     Flickable {
@@ -325,6 +354,27 @@ ApplicationWindow {
                 }
             }
             Tile {
+                visible: win.page.id === "sound"
+                Copy {
+                    text: probe.scanning ? win.trText.working
+                        : win.audioData.ready ? win.trText.audioRead : win.trText.audioError
+                    color: win.sub
+                }
+                Action {
+                    text: win.trText.refresh
+                    enabled: !probe.scanning
+                    onClicked: probe.sound()
+                }
+                ColumnLayout {
+                    visible: win.audioData.ready === true && !probe.scanning
+                    Layout.fillWidth: true
+                    spacing: 24
+                    AudioGroup { title: win.trText.outputs; rows: win.audioData.outputs || []; playback: false }
+                    AudioGroup { title: win.trText.inputs; rows: win.audioData.inputs || []; playback: false }
+                    AudioGroup { title: win.trText.streams; rows: win.audioData.streams || []; playback: true }
+                }
+            }
+            Tile {
                 visible: win.page.id === "preferences" || win.page.id === "system"
                 Copy { text: win.trText.prefs; font.pixelSize: 22; font.weight: Font.DemiBold }
                 Copy { text: win.trText.language }
@@ -363,7 +413,8 @@ ApplicationWindow {
                 visible: win.page.id !== "preferences"
                 Copy { text: win.trText.planned; color: win.accent; font.weight: Font.DemiBold }
                 Copy {
-                    text: win.page.id === "system" ? win.trText.remainingSystem : win.page[win.lang][1]
+                    text: win.page.id === "system" ? win.trText.remainingSystem
+                        : win.page.id === "sound" ? win.trText.audioFuture : win.page[win.lang][1]
                     font.pixelSize: 16
                 }
                 Copy { text: win.trText.notice; color: win.sub }

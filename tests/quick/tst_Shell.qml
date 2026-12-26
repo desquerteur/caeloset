@@ -36,6 +36,17 @@ TestCase {
         verify(visibleText(app.contentItem, app.trText.unavailable))
     }
 
+    function test_soundSnapshot() {
+        app.choose("sound")
+        tryVerify(() => visibleText(app.contentItem, "Virtual A"))
+        verify(visibleText(app.contentItem, app.trText.defaultDevice + " · 68%"))
+        verify(visibleText(app.contentItem, app.trText.noneDetected))
+        verify(visibleText(app.contentItem, "Playback A"))
+        verify(visibleText(app.contentItem, "42% · " + app.trText.muted))
+        verify(!visibleText(app.contentItem, app.trText.audioError))
+        app.choose("system")
+    }
+
     function test_failureMessage() {
         app.choose("system")
         tryVerify(() => visibleText(app.contentItem, app.trText.error))

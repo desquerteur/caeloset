@@ -261,7 +261,18 @@
     "kernel": "Kernel release",
     "unavailable": "Unavailable",
     "noneDetected": "None detected",
-    "remainingSystem": "Power, sleep and notification controls"
+    "remainingSystem": "Power, sleep and notification controls",
+    "outputs": "Outputs",
+    "inputs": "Inputs",
+    "streams": "App playback",
+    "defaultDevice": "Default",
+    "paused": "Paused",
+    "muted": "Muted",
+    "unknownApp": "Unnamed stream",
+    "audioEmpty": "No playback streams. Start audio in an app, then refresh.",
+    "audioError": "Cannot reach the local audio service. Check PipeWire and pipewire-pulse, then refresh.",
+    "audioRead": "Read-only snapshot. Refresh after changing devices or starting playback.",
+    "audioFuture": "Adjust volume, choose default devices and play a test sound"
   },
   "de": {
     "search": "Einstellung suchen",
@@ -302,6 +313,17 @@
     "kernel": "Kernel-Version",
     "unavailable": "Nicht verfügbar",
     "noneDetected": "Keine erkannt",
-    "remainingSystem": "Energie, Standby und Benachrichtigungen einstellen"
+    "remainingSystem": "Energie, Standby und Benachrichtigungen einstellen",
+    "outputs": "Ausgänge",
+    "inputs": "Eingänge",
+    "streams": "App-Wiedergabe",
+    "defaultDevice": "Standard",
+    "paused": "Pausiert",
+    "muted": "Stumm",
+    "unknownApp": "Unbenannter Audiostream",
+    "audioEmpty": "Keine Wiedergabe. Starte Audio in einer App und aktualisiere die Liste.",
+    "audioError": "Der lokale Audiodienst ist nicht erreichbar. Prüfe PipeWire und pipewire-pulse und aktualisiere die Liste.",
+    "audioRead": "Nur Anzeige. Aktualisiere die Liste nach einem Gerätewechsel oder dem Start der Wiedergabe.",
+    "audioFuture": "Lautstärke regeln, Standardgeräte wählen und einen Testton abspielen"
   }
 }

@@ -59,6 +59,7 @@ dependencies = [
  "cxx-qt-build",
  "cxx-qt-lib",
  "rustix",
+ "serde_json",
 ]
 
 [[package]]

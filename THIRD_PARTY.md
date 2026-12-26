@@ -1,6 +1,6 @@
 # CaeloSet — third-party inventory
 
-Phase 1 source, 2026-12-26. No binary, bundled library, icon or font distribution yet. The [workspace lockfile](Cargo.lock) records the Rust dependencies from the CachyOS Server trial. Review transitive licences, native dynamic dependencies and plugins before shipping.
+Phase 2 source, 2026-12-26. No binary, bundled library, icon or font distribution yet. The [workspace lockfile](Cargo.lock) records the Rust dependencies from the CachyOS Server trial. Review transitive licences, native dynamic dependencies and plugins before shipping.
 
 | Dependency | Version | Licence / use |
 |---|---|---|
@@ -11,6 +11,7 @@ Phase 1 source, 2026-12-26. No binary, bundled library, icon or font distributio
 | [rustix](https://crates.io/crates/rustix) | 1.x; locked 1.1.7 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT; UID checks and file flags |
 | [zbus](https://crates.io/crates/zbus/6.8.0) | =6.8.0 | MIT; system bus services, check-only helper |
 | [zbus_polkit](https://crates.io/crates/zbus_polkit/7.1.0) | =7.1.0 | MIT; polkit subject and authorization proxy |
+| [libpulse](https://packages.cachyos.org/package/extra/x86_64/libpulse) | Distro shared library | LGPL-2.1-or-later; [asynchronous audio inventory](https://freedesktop.org/software/pulseaudio/doxygen/introspect_8h.html) against the session’s local Pulse socket. No bundled daemon or static client. Include licence and replacement information before distribution. |
 | [cargo-deny](https://embarkstudios.github.io/cargo-deny/) | Developer tool, not bundled | MIT OR Apache-2.0; run the allowlist in deny.toml, review failures rather than broadening the list automatically. |
 
 No shell or GPL project source imported. OpenRGB (GPLv2), Monique, pacman, paru/yay and chwd are potential separately installed external programs only. Check actual versions and licences before enabling optional integrations. System fonts only. Keep the applicable copyright and licence notices with every distributed component.
