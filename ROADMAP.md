@@ -4,6 +4,7 @@ Phase 2 is in progress. Phase 1 passed its headless foundation checks. Live Hypr
 
 | Phase | Deliverable and exit check |
 |---|---|
+| Early preview — parallel release work | Make a minimal verified subset installable with a tested in-app update. Exclude unverified adapters. This is not the full Phase 8 release. |
 | 0 — Plan | Architecture, design system, roadmap and feasibility research. |
 | 1 — Foundation | Native window, complete route registry, EN/DE search, theme, detection, mock tests and redacted logs. Verify async bridge, accessibility and minimum polkit helper in approved VM. |
 | 2 — Connections, Displays, Sound | Basic System, connection/device/print management, displays and audio. Verify that per-app playback volume is independent of other apps and device volume. Probe installed APIs. Test display rollback on timeout, UI death and competing events; independent gates for Monique reads, switches and edits. |

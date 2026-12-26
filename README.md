@@ -6,7 +6,7 @@ The Qt Quick interface connects to a Rust core through CXX-Qt. The preview inclu
 
 ## Downloads and updates
 
-The first installable build and subsequent versions will appear under [GitHub Releases](https://github.com/desquerteur/caeloset/releases). No package has been released yet. In-app updates are planned for Phase 3. Commits on main are development snapshots, not releases.
+The first installable build and subsequent versions will appear under [GitHub Releases](https://github.com/desquerteur/caeloset/releases). No package has been released yet. An in-app update is a requirement for the first preview, not yet available. Commits on main are development snapshots, not releases.
 
 ## Development checks
 
