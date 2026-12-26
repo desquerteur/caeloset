@@ -11,13 +11,7 @@ pub fn installed(version: &str) -> Result<Preview> {
         || rustix::process::geteuid().is_root() {
         return Err(Failure::Unsupported);
     }
-    let owner = command("/usr/bin/pacman").args(["-Qqo", "/usr/bin/caeloset"])
-        .output().map_err(|_| Failure::Unsupported)?;
-    let package = command("/usr/bin/pacman").args(["-Q", "caeloset-preview"])
-        .output().map_err(|_| Failure::Unsupported)?;
-    let expected = format!("caeloset-preview {}\n", current.package_version());
-    if !owner.status.success() || owner.stdout != b"caeloset-preview\n"
-        || !package.status.success() || package.stdout != expected.as_bytes() {
+    if super::package::installed()? != current {
         return Err(Failure::Unsupported);
     }
     Ok(current)
