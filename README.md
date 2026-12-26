@@ -28,6 +28,16 @@ The [independent Arch worker](standalone/arch-transaction/README.md) is source f
 
 Run `python3 -B tests/test_arch_worker_contract.py` for synthetic protocol vectors and source checks, then `python3 -B tests/test_preview_transaction.py` for the expected same-transaction behavior. The fixture never launches pacman. It requires the same locked handle, original sender, exact package, versions, digest and explicit confirmation. A changed plan, another transaction, lost authorization, disconnect or timeout must cancel. A separate printout, a terminal prompt or a hook alone does not establish this contract. No production backend has been approved.
 
+### Inactive confirmation fixture
+
+Run `node tests/test_review_client.cjs` (Node 26, no external modules) for the
+[client transitions](app/qml/ReviewFlow.js) and an [in-memory mock](tests/quick/MockReview.js).
+There is no D-Bus connection or polkit grant in this fixture. Only the fake broker
+checks a simulated authority and consumes a simulated transaction. The test-only
+[review sheet](app/qml/ReviewSheet.qml) and its JavaScript are absent from
+the app build and frozen preview. The Linux Quick runner exercises the sheet
+separately. Neither a simulated delivery nor a closed sheet verifies installation.
+
 ### Preview transition trial
 
 In a separately approved disposable guest only, keep private keys outside the guest. Obtain both source revisions and executable hashes from independent review, not the installed files. Set `CAELOSET_SIGNED_TRIAL=1`. After installing the signed first build and running `python3 tools/check_upgrade.py save`, run `python3 tools/check_preview_transition.py baseline COMMIT_A BINARY_SHA256_A`. Preserve the baseline independently. The following steps require the real app and approved installer; they are not yet runnable as a complete trial.

@@ -1,5 +1,7 @@
 import QtQuick
 import QtTest
+import "MockReview.js" as Mock
+import "ReviewFlow.js" as Flow
 
 TestCase {
     name: "SettingsShell"
@@ -26,6 +28,60 @@ TestCase {
             if (visibleText(child, text)) return true
         }
         return false
+    }
+
+    function test_mockReview() {
+        const component = Qt.createComponent(Qt.resolvedUrl("ReviewSheet.qml"))
+        compare(component.status, Component.Ready, component.errorString())
+        const granted = {authorized: true, challenge: false}
+        for (const action of ["cancel", "lost", "timeout", "hide", "destroy", "yes"]) {
+            const bus = Mock.fixture()
+            let elapsed = 0
+            const session = Flow.create(bus.offer, bus.route, elapsed, bus.cancel)
+            const sheet = component.createObject(app.contentItem, {
+                route: bus.route, session: session,
+                clock: function () { return elapsed }, german: action === "yes"
+            })
+            verify(sheet !== null)
+            sheet.prepareRequested.connect(function (message) {
+                sheet.receive(bus.route, bus.prepare(message, granted, true))
+            })
+            sheet.confirmationRequested.connect(function (message) {
+                session.complete(bus.route, bus.confirm(message, granted, elapsed))
+            })
+            sheet.open()
+            tryCompare(sheet, "opened", true)
+            const cancel = findChild(sheet.contentItem, "cancelReview")
+            const ask = findChild(sheet.contentItem, "requestReview")
+            const yes = findChild(sheet.contentItem, "confirmReview")
+            verify(!yes.visible)
+            mouseClick(ask)
+            tryCompare(sheet, "phase", "review")
+            tryCompare(cancel, "activeFocus", true)
+            compare(sheet.shown.sha256, bus.offer.sha256)
+            compare(bus.accepted(), 0)
+            if (action === "yes") mouseClick(yes)
+            else if (action === "cancel") keyClick(Qt.Key_Escape)
+            else if (action === "lost") sheet.serviceLost()
+            else if (action === "hide") sheet.close()
+            else if (action === "destroy") {
+                sheet.destroy()
+                tryVerify(() => bus.releases() === 1)
+                compare(bus.accepted(), 0)
+                continue
+            } else { elapsed = 60000; sheet.confirm() }
+            tryCompare(sheet, "visible", false)
+            compare(bus.hasLock(), false)
+            compare(bus.releases(), 1)
+            compare(session.status(), action === "yes" ? "SentAwaitingVerification" : "cancelled")
+            if (action !== "yes") {
+                sheet.receive(bus.route, {kind: "plan"})
+                verify(!sheet.visible)
+                compare(bus.releases(), 1)
+            }
+            compare(bus.accepted(), action === "yes" ? 1 : 0)
+            sheet.destroy()
+        }
     }
 
     function test_deviceSummary() {
