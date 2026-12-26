@@ -2,7 +2,7 @@ use cxx_qt::Threading;
 use cxx_qt_lib::QString;
 use std::pin::Pin;
 
-#[cfg(test)]
+#[cfg(all(test, feature = "audio"))]
 mod tests {
     use super::ffi;
     use serde_json::Value;
@@ -53,6 +53,9 @@ mod ffi {
         fn sound(self: Pin<&mut Self>);
 
         #[qinvokable]
+        fn audioenabled(&self) -> bool;
+
+        #[qinvokable]
         fn smoke(&self) -> bool;
 
         #[qinvokable]
@@ -88,8 +91,12 @@ impl ffi::SessionProbe {
             && std::env::var("QT_QPA_PLATFORM").as_deref() == Ok("offscreen")
     }
 
+    fn audioenabled(&self) -> bool {
+        cfg!(feature = "audio")
+    }
+
     fn sound(mut self: Pin<&mut Self>) {
-        if *self.scanning() || self.smoke() { return; }
+        if !self.audioenabled() || *self.scanning() || self.smoke() { return; }
         self.as_mut().set_scanning(true);
         let gui = self.qt_thread();
         let launch = std::thread::Builder::new().name("audio-probe".into()).spawn(move || {

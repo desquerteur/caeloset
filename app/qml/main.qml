@@ -26,6 +26,7 @@ ApplicationWindow {
     readonly property var results: probe.search(query).split(",").filter(id => id.length > 0)
     property var state: ({})
     readonly property var device: state.device || ({})
+    readonly property bool hasAudio: probe.audioenabled()
     readonly property var audioData: probe.audio ? JSON.parse(probe.audio) : ({})
     property var scheme: null
     readonly property var livePalette: prefs.theme === 0 && state.shell ? scheme : null
@@ -108,7 +109,7 @@ ApplicationWindow {
         const index = book.sections.findIndex(section => section.id === id)
         if (index < 0) return
         current = index
-        if (id === "sound") probe.sound()
+        if (id === "sound" && win.hasAudio) probe.sound()
         query = ""
         if (drawer.opened) drawer.close()
         body.contentY = 0
@@ -200,7 +201,8 @@ ApplicationWindow {
                 rightPadding: 12
                 text: section ? section[win.lang][0] : ""
                 Accessible.name: text
-                Accessible.description: ["system", "preferences", "sound"].includes(modelData)
+                Accessible.description: ["system", "preferences"].includes(modelData)
+                    || (modelData === "sound" && win.hasAudio)
                     ? "" : win.trText.planned
                 onClicked: win.choose(modelData)
                 background: Rectangle {
@@ -354,7 +356,7 @@ ApplicationWindow {
                 }
             }
             Tile {
-                visible: win.page.id === "sound"
+                visible: win.page.id === "sound" && win.hasAudio
                 Copy {
                     text: probe.scanning ? win.trText.working
                         : win.audioData.ready ? win.trText.audioRead : win.trText.audioError
@@ -414,7 +416,7 @@ ApplicationWindow {
                 Copy { text: win.trText.planned; color: win.accent; font.weight: Font.DemiBold }
                 Copy {
                     text: win.page.id === "system" ? win.trText.remainingSystem
-                        : win.page.id === "sound" ? win.trText.audioFuture : win.page[win.lang][1]
+                        : win.page.id === "sound" && win.hasAudio ? win.trText.audioFuture : win.page[win.lang][1]
                     font.pixelSize: 16
                 }
                 Copy { text: win.trText.notice; color: win.sub }

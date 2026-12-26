@@ -6,6 +6,7 @@ QtObject {
     property bool busy: false
     property bool scanning: false
     property string audio: ""
+    function audioenabled() { return true }
     function sound() {
         audio = JSON.stringify({
             ready: true, outputs: [{ label: "Virtual A", primary: true, level: 68, muted: false }],

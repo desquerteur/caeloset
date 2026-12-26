@@ -5,6 +5,10 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 
+[features]
+default = ["audio"]
+audio = []
+
 [dependencies]
 caeloset-core = { path = "../core" }
 cxx = "1"

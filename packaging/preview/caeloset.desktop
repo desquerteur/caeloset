@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=CaeloSet Preview
+Name[de]=CaeloSet Vorschau
+Comment=Explore system information and app preferences
+Comment[de]=Systeminformationen und App-Einstellungen ansehen
+Exec=/usr/bin/caeloset
+TryExec=/usr/bin/caeloset
+Icon=preferences-system
+Terminal=false
+Categories=Settings;DesktopSettings;

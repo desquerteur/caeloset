@@ -8,6 +8,12 @@ The Qt Quick interface connects to a Rust core through CXX-Qt. The preview inclu
 
 The first installable build and subsequent versions will appear under [GitHub Releases](https://github.com/desquerteur/caeloset/releases). No package has been released yet. An in-app update is a requirement for the first preview, not yet available. Commits on main are development snapshots, not releases.
 
+## Preparing an unsigned review candidate
+
+Maintainers only: from a clean, reviewed checkout use Python 3.11+ and `python3 tools/prepare_preview.py 1 freeze /path/to/new-directory`. The [recipe](packaging/preview/PKGBUILD.in) pins a source archive from the exact commit and excludes the live audio adapter. Pre-fetch [locked Cargo dependencies](https://doc.rust-lang.org/cargo/commands/cargo-fetch.html) from that archive in a clean, unprivileged x86-64 CachyOS build environment. Set the supplied source epoch, a clean Cargo target directory under the extracted source tree and project-only packager metadata. Use makepkg without installing, signing or skipping tests. Do not distribute this unsigned build.
+
+Inspect the built package, metadata, runtime dependencies, licence notices and file list independently. Only then use `python3 tools/prepare_preview.py 1 manifest PATH-TO-PACKAGE --en "Notes" --de "Hinweise"`. The tool records size and SHA-256, not trust or provenance. The reviewer must match the commit and package to the build record. Separate authorization and detached signatures on the package and exact manifest bytes are required. No signing keys belong in the build environment.
+
 ## Development checks
 
 Use an isolated Linux environment with Rust 1.89 or newer (check resolved dependency requirements), Cargo, a C++17 compiler, shared libpulse with development headers and shared Qt 6.5+ development tools with Qt Core, Gui, Qml, Quick, Quick Controls, Layouts and QtCore QML imports. Prefer the current supported Qt 6 release. Python 3.11+ runs the source audit and UI test scripts. No helper installation is required to open the UI.

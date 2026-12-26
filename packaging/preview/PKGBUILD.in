@@ -1,0 +1,35 @@
+# Maintainer: CaeloSet contributors
+pkgname=caeloset-preview
+pkgver=0.1.0preview.@REVISION@
+pkgrel=1
+pkgdesc='CaeloSet preview for CachyOS'
+arch=('x86_64')
+url='https://github.com/desquerteur/caeloset'
+license=('MIT')
+depends=('gcc-libs' 'glibc' 'qt6-base' 'qt6-declarative')
+makedepends=('rust' 'pkgconf' 'qt6-tools')
+conflicts=('caeloset')
+options=('!debug')
+source=('caeloset-source.tar')
+sha256sums=('@SHA256@')
+
+build() {
+    cd "$srcdir/caeloset"
+    export QT_VERSION_MAJOR=6 CARGO_BUILD_JOBS=1 CMAKE_BUILD_PARALLEL_LEVEL=1
+    export CAELOSET_PREVIEW_REVISION='@REVISION@'
+    cargo build --locked --offline --release -j1 -p caeloset --no-default-features
+}
+
+check() {
+    cd "$srcdir/caeloset"
+    cargo test --locked --offline -j1 -p caeloset-core --lib
+}
+
+package() {
+    cd "$srcdir/caeloset"
+    install -Dm755 target/release/caeloset "$pkgdir/usr/bin/caeloset"
+    install -Dm644 packaging/preview/caeloset.desktop "$pkgdir/usr/share/applications/caeloset.desktop"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 THIRD_PARTY.md "$pkgdir/usr/share/doc/$pkgname/THIRD_PARTY.md"
+    install -Dm644 REVISION "$pkgdir/usr/share/doc/$pkgname/REVISION"
+}
