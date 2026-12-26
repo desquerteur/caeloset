@@ -97,22 +97,31 @@ fn read_palette(path: &Path) -> Option<Value> {
     palette(&bytes)
 }
 
+const SYSTEM_SERVICES: &[(&str, &str)] = &[
+    ("org.freedesktop.NetworkManager", "NetworkManager"),
+    ("org.bluez", "BlueZ"),
+    ("org.freedesktop.UPower", "UPower"),
+    ("org.freedesktop.UDisks2", "UDisks2"),
+];
+
+// Query active owners only; never activate a service just to display its status.
+async fn active_services(
+    bus: &zbus::Connection,
+    known: &[(&str, &'static str)],
+) -> Option<Vec<&'static str>> {
+    let proxy = zbus::fdo::DBusProxy::new(bus).await.ok()?;
+    let names = proxy.list_names().await.ok()?;
+    Some(known.iter().filter_map(|&(id, label)| {
+        names.iter().any(|name| name.as_str() == id).then_some(label)
+    }).collect())
+}
+
 fn services() -> Option<Vec<&'static str>> {
     zbus::block_on(async {
         let bus = zbus::connection::Builder::system()
             .method_timeout(std::time::Duration::from_secs(2))
             .build().await.ok()?;
-        let proxy = zbus::fdo::DBusProxy::new(&bus).await.ok()?;
-        let names = proxy.list_names().await.ok()?;
-        let known = [
-            ("org.freedesktop.NetworkManager", "NetworkManager"),
-            ("org.bluez", "BlueZ"),
-            ("org.freedesktop.UPower", "UPower"),
-            ("org.freedesktop.UDisks2", "UDisks2"),
-        ];
-        Some(known.into_iter().filter_map(|(id, label)| {
-            names.iter().any(|name| name.as_str() == id).then_some(label)
-        }).collect())
+        active_services(&bus, SYSTEM_SERVICES).await
     })
 }
 
@@ -142,6 +151,24 @@ pub fn inspect(full: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    #[ignore = "run only via dbus-run-session with a private test bus"]
+    fn private_bus_lists_only_requested_active_names() {
+        assert_eq!(env::var("CAELOSET_PRIVATE_BUS_TEST").as_deref(), Ok("1"));
+        assert!(env::var_os("DBUS_SESSION_BUS_ADDRESS").is_some());
+        zbus::block_on(async {
+            let client = zbus::connection::Builder::session()
+                .method_timeout(std::time::Duration::from_secs(2))
+                .build().await.expect("private test bus");
+            let name = "io.github.desquerteur.CaeloSet.Fixture";
+            let known = [(name, "fixture"), ("io.github.desquerteur.CaeloSet.Absent", "absent")];
+            assert_eq!(active_services(&client, &known).await, Some(vec![]));
+            let _fixture = zbus::connection::Builder::session()
+                .name(name).build().await.expect("register test-only name");
+            assert_eq!(active_services(&client, &known).await, Some(vec!["fixture"]));
+        });
+    }
+
     #[test]
     fn search_is_bilingual_and_stable() {
         for (term, id) in [(" Device MANAGER ", "drivers"), ("Geräte-Manager", "drivers"),

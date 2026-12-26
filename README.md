@@ -18,4 +18,6 @@ Use an isolated Linux environment with Rust 1.89 or newer (check resolved depend
 4. For a headless check, run `python3 tools/startup_check.py` as a regular user with the Qt offscreen plugin installed. This checks QML startup and navigation with isolated session data, not hardware.
 5. In a disposable graphical session, run `./target/debug/caeloset` as a regular user. Check Ctrl+F, EN/DE searches, drawer and keyboard access, palette changes, missing-service states, expert details and preference persistence. Never run the UI as root.
 
+To exercise service detection without contacting the system bus, run `dbus-run-session -- env CAELOSET_PRIVATE_BUS_TEST=1 cargo test --locked -p caeloset-core private_bus_lists_only_requested_active_names -- --ignored` in the test environment. Confirm the test actually ran; this fixture does not test polkit.
+
 The helper is a separate, check-only prototype. Do not install its policy files on a daily-use system. No update, driver or RGB writes exist.
