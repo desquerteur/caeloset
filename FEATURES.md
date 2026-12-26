@@ -24,6 +24,8 @@ Updated 2026-12-26. **Source** means written, without a behavior-specific runtim
 
 ## Validation record
 
+**Phase 2 preflight stopped before execution, 2026-12-26 ([5963f9a](https://github.com/desquerteur/caeloset/commit/5963f9a29cf834980611330fef6547f146afd1f3)).** The test host crossed its I/O pressure limit. Separately, the guest exposed ALSA sequencer and timer nodes despite having no assigned audio hardware. The test requires an absent `/dev/snd` directory. No build, application test or audio session started. There is no test exit status; this is neither an application failure nor a pass. The new System and Sound checks remain pending.
+
 On 2026-12-26 the Python 3.13 source audit passed for manifests, 18 routes, EN/DE catalogue, aliases, policy XML and local links.
 
 **Build and [offscreen startup](tools/startup_check.py) passed at [6626136](https://github.com/desquerteur/caeloset/commit/6626136e39f14ae97221088d59014cc855abd61c).** Ubuntu 26.04 LTS x86-64, Rust/Cargo 1.93.1 and Qt 6.10.2. Only the UI and core were included in the test workspace. The serial debug build completed in 10m 56s despite a CXX-Qt linker warning about GNU ld.bfd. The application returned exit 0 with one success marker. It received isolated worker data, counted 18 routes, searched for “Device Manager” and navigated to Drivers. This did not test every route or the appearance of a real window.
