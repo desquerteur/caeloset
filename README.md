@@ -22,6 +22,14 @@ Only in an authorized throwaway guest, use a separately provisioned public keyri
 
 Provide the unsigned review inputs with separate signatures in `/var/lib/caeloset-trial`: `caeloset-preview.json` and `caeloset-preview-0.1.0preview.2-1-x86_64.pkg.tar.zst`, each with a matching `.sig` and an unrelated signer's `.foreign.sig`. As the unprivileged test user run `CAELOSET_SIGNED_TRIAL=1 cargo test --locked -p caeloset-core -- --ignored --exact preview::delivery::tests::signed_trial_artifacts`. Require one passing test, not zero. This exercises verification, not installation. No production trust or proof of an in-app upgrade follows from a fixture test.
 
+### Preview transition trial
+
+In a separately approved disposable guest only, keep private keys outside the guest. Obtain both source revisions and executable hashes from independent review, not the installed files. Set `CAELOSET_SIGNED_TRIAL=1`. After installing the signed first build and running `python3 tools/check_upgrade.py save`, run `python3 tools/check_preview_transition.py baseline COMMIT_A BINARY_SHA256_A`. Preserve the baseline independently. The following steps require the real app and approved installer; they are not yet runnable as a complete trial.
+
+1. Exercise cancellation, modified package and unrelated signer separately through the UI. After each, require the expected rejection or cancellation and run the same checker with `unchanged COMMIT_A BINARY_SHA256_A`. Any failure stops the trial.
+2. Initiate the approved update from the UI with the same profile. Retain the UI, authorization and package transaction evidence. Never substitute a manual upgrade.
+3. Before relaunch, run the checker with `upgraded COMMIT_B BINARY_SHA256_B`, then `python3 tools/check_upgrade.py load`. Require both checks and independently compare release identity, full effective policy and transaction records. The checker compares installed state and the main pacman configuration file only; it cannot prove the update route, trust configuration or absence of transient changes.
+
 ## Development checks
 
 Use an isolated Linux environment with Rust 1.89 or newer (check resolved dependency requirements), Cargo, a C++17 compiler, shared libpulse with development headers and shared Qt 6.5+ development tools with Qt Core, Gui, Qml, Quick, Quick Controls, Layouts and QtCore QML imports. Prefer the current supported Qt 6 release. Python 3.11+ runs the source audit and UI test scripts. No helper installation is required to open the UI.
