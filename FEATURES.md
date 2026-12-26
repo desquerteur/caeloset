@@ -26,7 +26,7 @@ Updated 2026-12-26. **Source** means written, without a behavior-specific runtim
 
 ## Validation record
 
-**Second Phase 2 preflight, 2026-12-26 (same 5963f9a inputs): stopped before execution.** The throttled import and host load checks passed. The guest still created static ALSA sequencer and timer nodes without loading sound modules. The isolation requirement was not relaxed. No dependency installation, build, audio session or test ran. This is not an application failure. The guest was removed. The preview excludes the audio adapter.
+**Second Phase 2 preflight, 2026-12-26 (same 5963f9a inputs): stopped before execution.** The throttled import and host load checks passed. The guest still created static ALSA sequencer and timer nodes without loading sound modules. The isolation requirement was not relaxed. No dependency installation, build, audio session or test ran. This is not an application failure. The guest was removed. The preview excludes the audio adapter. Its unsigned recipe names the GCC runtime libraries separately and supports a clean dedicated Cargo target directory for serial builds.
 
 **Phase 2 preflight stopped before execution, 2026-12-26 ([5963f9a](https://github.com/desquerteur/caeloset/commit/5963f9a29cf834980611330fef6547f146afd1f3)).** The test host crossed its I/O pressure limit. Separately, the guest exposed ALSA sequencer and timer nodes despite having no assigned audio hardware. The test requires an absent `/dev/snd` directory. No build, application test or audio session started. There is no test exit status; this is neither an application failure nor a pass. The new System and Sound checks remain pending.
 
