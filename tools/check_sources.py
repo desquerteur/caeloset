@@ -27,6 +27,7 @@ routes = catalog["sections"]
 check(len(routes) == len({row["id"] for row in routes}) == 18, "route count and IDs")
 check(routes[0]["id"] == "system", "start route")
 check(catalog["de"].keys() == catalog["en"].keys(), "message parity")
+check(catalog["de"]["updateStates"].keys() == catalog["en"]["updateStates"].keys(), "update message parity")
 for row in routes:
     for locale in ("en", "de"):
         check(len(row[locale]) == 2 and all(row[locale]), row["id"])

@@ -44,10 +44,18 @@ mod ffi {
         #[qproperty(bool, failed)]
         #[qproperty(QString, audio)]
         #[qproperty(bool, scanning)]
+        #[qproperty(QString, updateinfo)]
+        #[qproperty(bool, checking)]
         type SessionProbe = super::ProbeState;
 
         #[qinvokable]
         fn catalog(&self) -> QString;
+
+        #[qinvokable]
+        fn previewversion(&self) -> QString;
+
+        #[qinvokable]
+        fn checkupdates(self: Pin<&mut Self>);
 
         #[qinvokable]
         fn sound(self: Pin<&mut Self>);
@@ -75,6 +83,8 @@ pub struct ProbeState {
     failed: bool,
     audio: QString,
     scanning: bool,
+    updateinfo: QString,
+    checking: bool,
 }
 
 impl ffi::SessionProbe {
@@ -89,6 +99,33 @@ impl ffi::SessionProbe {
     fn smoke(&self) -> bool {
         std::env::var("CAELOSET_STARTUP_CHECK").as_deref() == Ok("1")
             && std::env::var("QT_QPA_PLATFORM").as_deref() == Ok("offscreen")
+    }
+
+    fn previewversion(&self) -> QString {
+        let version = option_env!("CAELOSET_PREVIEW_REVISION")
+            .map(|n| format!("0.1.0-preview.{n}"))
+            .and_then(|v| caeloset_core::preview::Preview::parse(&v))
+            .map(|v| v.version()).unwrap_or_default();
+        QString::from(version.as_str())
+    }
+
+    fn checkupdates(mut self: Pin<&mut Self>) {
+        if *self.checking() || self.smoke() { return; }
+        let version = self.previewversion().to_string();
+        if version.is_empty() { return; }
+        self.as_mut().set_checking(true);
+        let gui = self.qt_thread();
+        let launch = std::thread::Builder::new().name("preview-check".into()).spawn(move || {
+            let result = caeloset_core::preview::check::check(&version);
+            let _ = gui.queue(move |mut probe| {
+                probe.as_mut().set_updateinfo(QString::from(result.as_str()));
+                probe.set_checking(false);
+            });
+        });
+        if launch.is_err() {
+            self.as_mut().set_updateinfo(QString::from(r#"{"state":"unavailable"}"#));
+            self.set_checking(false);
+        }
     }
 
     fn audioenabled(&self) -> bool {

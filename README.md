@@ -14,6 +14,8 @@ Maintainers only: from a clean, reviewed checkout use Python 3.11+ and `python3 
 
 Inspect the built package, metadata, runtime dependencies, licence notices and file list independently. Only then use `python3 tools/prepare_preview.py 1 manifest PATH-TO-PACKAGE --en "Notes" --de "Hinweise"`. The tool records size and SHA-256, not trust or provenance. The reviewer must match the commit and package to the build record. Separate authorization and detached signatures on the package and exact manifest bytes are required. No signing keys belong in the build environment.
 
+Managed preview builds can check for updates on request. Only the matching pacman-owned executable is eligible. The check contacts GitHub’s public release index and, for a candidate, retrieves the manifest and detached signature over HTTPS. No installer is connected yet. A development checkout has no update channel.
+
 ## Disposable signature checks
 
 Only in an authorized throwaway guest, use a separately provisioned public keyring at `/etc/caeloset/preview/release.gpg` and a sibling `fingerprints` file (full primary then current signing subkey, one uppercase fingerprint per line). Both and their containing directories must be root-owned and not writable by group or others. Never put a private key in this environment.

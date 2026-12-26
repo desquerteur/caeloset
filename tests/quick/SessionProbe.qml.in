@@ -4,6 +4,10 @@ import QtQuick
 QtObject {
     property string snapshot: ""
     property bool busy: false
+    property bool checking: false
+    property string updateinfo: ""
+    function previewversion() { return "" }
+    function checkupdates() { throw new Error("Unexpected network request") }
     property bool scanning: false
     property string audio: ""
     function audioenabled() { return true }

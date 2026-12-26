@@ -26,6 +26,8 @@ ApplicationWindow {
     readonly property var results: probe.search(query).split(",").filter(id => id.length > 0)
     property var state: ({})
     readonly property var device: state.device || ({})
+    readonly property string previewVersion: probe.previewversion()
+    readonly property var updateData: probe.updateinfo ? JSON.parse(probe.updateinfo) : ({})
     readonly property bool hasAudio: probe.audioenabled()
     readonly property var audioData: probe.audio ? JSON.parse(probe.audio) : ({})
     property var scheme: null
@@ -202,7 +204,7 @@ ApplicationWindow {
                 text: section ? section[win.lang][0] : ""
                 Accessible.name: text
                 Accessible.description: ["system", "preferences"].includes(modelData)
-                    || (modelData === "sound" && win.hasAudio)
+                    || modelData === "updates" || (modelData === "sound" && win.hasAudio)
                     ? "" : win.trText.planned
                 onClicked: win.choose(modelData)
                 background: Rectangle {
@@ -353,6 +355,39 @@ ApplicationWindow {
                     text: probe.busy ? win.trText.working : win.trText.refresh
                     enabled: !probe.busy
                     onClicked: probe.refresh(true)
+                }
+            }
+            Tile {
+                visible: win.page.id === "updates"
+                Copy { text: win.book.name; font.pixelSize: 22; font.weight: Font.DemiBold }
+                Copy {
+                    text: win.previewVersion ? win.trText.runningVersion + ": " + win.previewVersion
+                        : win.trText.updateStates.unsupported
+                }
+                Copy {
+                    visible: !!win.previewVersion
+                    text: win.trText.previewSource
+                    color: win.sub
+                }
+                Action {
+                    visible: !!win.previewVersion
+                    enabled: !probe.checking
+                    text: probe.checking ? win.trText.working : win.trText.checkUpdates
+                    onClicked: probe.checkupdates()
+                }
+                Copy {
+                    visible: !probe.checking && !!win.updateData.state
+                    text: win.trText.updateStates[win.updateData.state] || ""
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    visible: !probe.checking && win.updateData.state === "available"
+                    Field {
+                        caption: win.trText.offeredVersion
+                        value: (win.updateData.version || "") + " · "
+                            + Number((win.updateData.size || 0) / 1048576).toLocaleString(Qt.locale(win.lang), "f", 1) + " MiB"
+                    }
+                    Copy { text: win.updateData[win.lang] || "" }
                 }
             }
             Tile {

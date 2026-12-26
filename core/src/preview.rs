@@ -3,6 +3,7 @@
 use serde_json::Value;
 
 pub mod delivery;
+pub mod check;
 
 pub const INDEX: &str = "https://api.github.com/repos/desquerteur/caeloset/releases?per_page=30";
 const BASE: &str = "https://github.com/desquerteur/caeloset/releases/download";

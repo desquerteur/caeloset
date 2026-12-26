@@ -272,7 +272,19 @@
     "audioEmpty": "No playback streams. Start audio in an app, then refresh.",
     "audioError": "Cannot reach the local audio service. Check PipeWire and pipewire-pulse, then refresh.",
     "audioRead": "Read-only snapshot. Refresh after changing devices or starting playback.",
-    "audioFuture": "Adjust volume, choose default devices and play a test sound"
+    "audioFuture": "Adjust volume, choose default devices and play a test sound",
+    "runningVersion": "Running version",
+    "previewSource": "Preview channel: GitHub Releases · desquerteur/caeloset",
+    "checkUpdates": "Check for CaeloSet updates",
+    "offeredVersion": "Available version",
+    "updateStates": {
+      "unsupported": "This copy is not a managed preview. Updates are unavailable here.",
+      "network": "Could not reach the release service. Check your connection and try again.",
+      "untrusted": "Could not verify the update or the trusted signer. Nothing was installed.",
+      "unavailable": "Could not run the update tools. Check the preview installation.",
+      "current": "No newer preview found.",
+      "available": "Release information verified. Installation is not available in this build."
+    }
   },
   "de": {
     "search": "Einstellung suchen",
@@ -324,6 +336,18 @@
     "audioEmpty": "Keine Wiedergabe. Starte Audio in einer App und aktualisiere die Liste.",
     "audioError": "Der lokale Audiodienst ist nicht erreichbar. Prüfe PipeWire und pipewire-pulse und aktualisiere die Liste.",
     "audioRead": "Nur Anzeige. Aktualisiere die Liste nach einem Gerätewechsel oder dem Start der Wiedergabe.",
-    "audioFuture": "Lautstärke regeln, Standardgeräte wählen und einen Testton abspielen"
+    "audioFuture": "Lautstärke regeln, Standardgeräte wählen und einen Testton abspielen",
+    "runningVersion": "Laufende Version",
+    "previewSource": "Vorschaukanal: GitHub Releases · desquerteur/caeloset",
+    "checkUpdates": "Nach CaeloSet-Updates suchen",
+    "offeredVersion": "Verfügbare Version",
+    "updateStates": {
+      "unsupported": "Diese Kopie ist keine verwaltete Vorschau. Updates sind hier nicht verfügbar.",
+      "network": "Der Update-Dienst ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+      "untrusted": "Das Update oder der Signaturschlüssel konnte nicht bestätigt werden. Es wurde nichts installiert.",
+      "unavailable": "Die Update-Werkzeuge konnten nicht gestartet werden. Prüfe die Installation der Vorschau.",
+      "current": "Keine neuere Vorschau gefunden.",
+      "available": "Versionshinweise geprüft. Die Installation ist in diesem Build noch nicht verfügbar."
+    }
   }
 }

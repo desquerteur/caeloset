@@ -36,6 +36,13 @@ TestCase {
         verify(visibleText(app.contentItem, app.trText.unavailable))
     }
 
+    function test_developmentBuild() {
+        app.choose("updates")
+        tryVerify(() => visibleText(app.contentItem, app.trText.updateStates.unsupported))
+        verify(!visibleText(app.contentItem, app.trText.checkUpdates))
+        app.choose("system")
+    }
+
     function test_soundSnapshot() {
         app.choose("sound")
         tryVerify(() => visibleText(app.contentItem, "Virtual A"))
