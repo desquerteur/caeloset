@@ -1,0 +1,14 @@
+[workspace]
+members = ["core", "app", "helper"]
+resolver = "2"
+default-members = ["core"]
+
+[workspace.package]
+version = "0.1.0"
+license = "MIT"
+edition = "2021"
+rust-version = "1.89"
+
+[workspace.dependencies]
+serde_json = "1"
+rustix = { version = "1", features = ["process", "fs"] }

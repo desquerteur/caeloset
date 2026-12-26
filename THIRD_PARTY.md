@@ -1,0 +1,16 @@
+# CaeloSet — third-party inventory
+
+Phase 1 source, 2026-12-26. No binary, bundled library, icon or font distribution yet. The numbers below are pins or observed registry versions, **not** a resolved dependency graph. Review Cargo.lock, transitive licences, native dynamic dependencies and plugins before shipping.
+
+| Dependency | Version | Licence / use |
+|---|---|---|
+| [Qt](https://doc.qt.io/qt-6/licensing.html) | System Qt 6.5+ | Shared Core, Gui, Qml, Quick, Controls Basic, Layouts and QtCore QML types. Require LGPL-compatible distro builds, review loaded plugins, provide notices, licence texts and replacement rights; no static Qt. |
+| [cxx-qt](https://crates.io/crates/cxx-qt/0.10.0), [cxx-qt-build](https://crates.io/crates/cxx-qt-build/0.10.0), [cxx-qt-lib](https://crates.io/crates/cxx-qt-lib/0.10.0) | =0.10.0 | MIT OR Apache-2.0; QObject bridge, generator, Qt bindings. [KDAB guide](https://github.com/KDAB/cxx-qt/tree/v0.10.0/examples/cargo_without_cmake) consulted for API usage. Retain applicable notices for generated components. |
+| [cxx](https://crates.io/crates/cxx) | 1.x; observed 1.0.206 | MIT OR Apache-2.0; Rust/C++ interop |
+| [serde_json](https://crates.io/crates/serde_json) | 1.x; observed 1.0.157 | MIT OR Apache-2.0; catalogue and bounded palette parsing |
+| [rustix](https://crates.io/crates/rustix) | 1.x; observed 1.1.7 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT; UID checks and file flags |
+| [zbus](https://crates.io/crates/zbus/6.8.0) | =6.8.0 | MIT; system bus services, check-only helper |
+| [zbus_polkit](https://crates.io/crates/zbus_polkit/7.1.0) | =7.1.0 | MIT; polkit subject and authorization proxy |
+| [cargo-deny](https://embarkstudios.github.io/cargo-deny/) | Developer tool, not bundled | MIT OR Apache-2.0; run the allowlist in deny.toml, review failures rather than broadening the list automatically. |
+
+No shell or GPL project source imported. OpenRGB (GPLv2), Monique, pacman, paru/yay and chwd are potential separately installed external programs only. Check actual versions and licences before enabling optional integrations. System fonts only. Keep the applicable copyright and licence notices with every distributed component.

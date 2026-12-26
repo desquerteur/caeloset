@@ -1,0 +1,11 @@
+[package]
+name = "caeloset-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+rustix.workspace = true
+zbus = "=6.8.0"

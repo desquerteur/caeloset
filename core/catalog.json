@@ -1,0 +1,293 @@
+{
+  "name": "CaeloSet",
+  "languages": [
+    "English",
+    "Deutsch"
+  ],
+  "sections": [
+    {
+      "id": "system",
+      "en": [
+        "System",
+        "Device info, power, battery, sleep, notifications"
+      ],
+      "de": [
+        "System",
+        "Geräteinfos, Energie, Akku, Standby, Benachrichtigungen"
+      ],
+      "tags": "power supply netzteil ruhezustand energieoptionen"
+    },
+    {
+      "id": "connections",
+      "en": [
+        "Connections",
+        "Wi-Fi, Bluetooth, USB, Ethernet, VPN, hotspot, proxy, airplane mode, printers"
+      ],
+      "de": [
+        "Verbindungen",
+        "WLAN, Bluetooth, USB, Ethernet, VPN, Hotspot, Proxy, Flugmodus, Drucker"
+      ],
+      "tags": "wifi wi-fi netzwerk network tethering"
+    },
+    {
+      "id": "displays",
+      "en": [
+        "Displays",
+        "Arrangement, resolution, refresh rate, scaling, rotation, HDR, night light, profiles"
+      ],
+      "de": [
+        "Bildschirme",
+        "Anordnung, Auflösung, Bildwiederholrate, Skalierung, Drehung, HDR, Nachtlicht, Profile"
+      ],
+      "tags": "monitor screen hz anzeige monique"
+    },
+    {
+      "id": "sound",
+      "en": [
+        "Sound",
+        "Microphones, speakers, app volume, default devices, test sound"
+      ],
+      "de": [
+        "Sound",
+        "Mikrofone, Lautsprecher, Lautstärke pro App, Standardgeräte, Testton"
+      ],
+      "tags": "audio volume mixer lautstärkemixer kopfhörer headphones input output ein- ausgabe"
+    },
+    {
+      "id": "drivers",
+      "en": [
+        "Drivers",
+        "Hardware, recommendations, driver installation and rollback"
+      ],
+      "de": [
+        "Treiber",
+        "Hardware, Empfehlungen, Treiber installieren und zurücksetzen"
+      ],
+      "tags": "device manager gerätemanager geräte-manager grafikkarte gpu"
+    },
+    {
+      "id": "updates",
+      "en": [
+        "Updates",
+        "CaeloSet, system, AUR, Flatpak, firmware, history, restore points, mirrors"
+      ],
+      "de": [
+        "Updates",
+        "CaeloSet, System, AUR, Flatpak, Firmware, Verlauf, Wiederherstellungspunkte, Spiegelserver"
+      ],
+      "tags": "windows update snapshots sicherung aktualisieren app update self-update in-app update neue version app aktualisieren"
+    },
+    {
+      "id": "accounts",
+      "en": [
+        "Accounts",
+        "Users, password, picture, administrator rights, automatic login"
+      ],
+      "de": [
+        "Konten",
+        "Benutzer, Passwort, Bild, Administratorrechte, automatische Anmeldung"
+      ],
+      "tags": "autologin konto kennwort"
+    },
+    {
+      "id": "storage",
+      "en": [
+        "Storage",
+        "Drives, usage, cleanup, mounting, health, formatting"
+      ],
+      "de": [
+        "Speicher",
+        "Laufwerke, Belegung, Bereinigung, Einhängen, Zustand, Formatierung"
+      ],
+      "tags": "disk management datenträgerverwaltung partition ssd"
+    },
+    {
+      "id": "apps",
+      "en": [
+        "Apps",
+        "Installed apps, defaults, startup apps, permissions"
+      ],
+      "de": [
+        "Apps",
+        "Installierte Apps, Standard-Apps, Autostart, Berechtigungen"
+      ],
+      "tags": "run at login applications programmes programme"
+    },
+    {
+      "id": "personalisation",
+      "en": [
+        "Personalisation",
+        "Wallpaper, colours, fonts, cursor, shell, RGB lighting"
+      ],
+      "de": [
+        "Personalisierung",
+        "Hintergrundbild, Farben, Schriften, Mauszeiger, Shell, RGB-Beleuchtung"
+      ],
+      "tags": "openrgb signalrgb led lighting gehäuse light mouse pointer dots galerie"
+    },
+    {
+      "id": "input",
+      "en": [
+        "Input",
+        "Keyboard languages and layouts, shortcuts, mouse, touchpad, controllers"
+      ],
+      "de": [
+        "Eingabe",
+        "Tastatursprache und Layouts wechseln, Tastenkürzel, Maus, Touchpad, Controller"
+      ],
+      "tags": "input language keyboard layout tastaturlayout eingabesprache qwertz keybinds"
+    },
+    {
+      "id": "time",
+      "en": [
+        "Time and language",
+        "Time zone, date, region, system language"
+      ],
+      "de": [
+        "Zeit und Sprache",
+        "Zeitzone, Datum, Region, Systemsprache"
+      ],
+      "tags": "clock uhrzeit locale"
+    },
+    {
+      "id": "privacy",
+      "en": [
+        "Privacy and security",
+        "Firewall, screen lock, camera, microphone"
+      ],
+      "de": [
+        "Datenschutz und Sicherheit",
+        "Firewall, Bildschirmsperre, Kamera, Mikrofon"
+      ],
+      "tags": "lock screen sperrbildschirm security"
+    },
+    {
+      "id": "performance",
+      "en": [
+        "CachyOS and performance",
+        "Kernels, schedulers and CachyOS options"
+      ],
+      "de": [
+        "CachyOS und Leistung",
+        "Kernel, Scheduler und CachyOS-Optionen"
+      ],
+      "tags": "scx gaming"
+    },
+    {
+      "id": "accessibility",
+      "en": [
+        "Accessibility",
+        "Contrast, motion, keyboard navigation, screen reader"
+      ],
+      "de": [
+        "Barrierefreiheit",
+        "Kontrast, Bewegung, Tastatursteuerung, Bildschirmleser"
+      ],
+      "tags": "ease of access vorlesen"
+    },
+    {
+      "id": "extensions",
+      "en": [
+        "Extensions",
+        "Extension sources, permissions, management"
+      ],
+      "de": [
+        "Erweiterungen",
+        "Quellen, Berechtigungen, Verwaltung von Erweiterungen"
+      ],
+      "tags": "plugins add-ons"
+    },
+    {
+      "id": "troubleshooting",
+      "en": [
+        "Troubleshooting",
+        "Diagnostics, repair suggestions, activity log"
+      ],
+      "de": [
+        "Problembehandlung",
+        "Diagnose, Lösungsvorschläge, Aktivitätsprotokoll"
+      ],
+      "tags": "fix problems fehler beheben troubleshoot"
+    },
+    {
+      "id": "preferences",
+      "en": [
+        "CaeloSet",
+        "App language, appearance, expert view"
+      ],
+      "de": [
+        "CaeloSet",
+        "App-Sprache, Design, Expertenansicht"
+      ],
+      "tags": "deutsch english german theme dark light hell dunkel expert mode"
+    }
+  ],
+  "en": {
+    "search": "Find a setting",
+    "menu": "Menu",
+    "empty": "No matches. Try a different term.",
+    "planned": "Planned",
+    "notice": "These settings are not available in this preview yet.",
+    "desktop": "Desktop session",
+    "unknown": "Not detected",
+    "fallback": "Other desktop",
+    "palette": "Caelestia colour scheme",
+    "found": "Available",
+    "missing": "Using built-in colours",
+    "language": "App language",
+    "design": "Appearance",
+    "auto": "Automatic",
+    "light": "Light",
+    "dark": "Dark",
+    "expert": "Expert view",
+    "details": "Detection details",
+    "session": "Session type",
+    "refresh": "Refresh",
+    "working": "Checking…",
+    "error": "Could not refresh. Try again.",
+    "preview": "Settings preview",
+    "prefs": "App preferences",
+    "installed": "Detected",
+    "no": "Not confirmed",
+    "shell": "Shell process",
+    "languageHint": "Does not change your keyboard layout.",
+    "searchHint": "Search also understands German terms.",
+    "back": "Back to overview",
+    "services": "Running system services",
+    "battery": "Battery device"
+  },
+  "de": {
+    "search": "Einstellung suchen",
+    "menu": "Menü",
+    "empty": "Keine Treffer. Versuche einen anderen Begriff.",
+    "planned": "Geplant",
+    "notice": "Diese Einstellungen sind in der Vorschau noch nicht verfügbar.",
+    "desktop": "Desktop-Sitzung",
+    "unknown": "Nicht erkannt",
+    "fallback": "Anderer Desktop",
+    "palette": "Caelestia-Farbschema",
+    "found": "Verfügbar",
+    "missing": "Integrierte Farben aktiv",
+    "language": "App-Sprache",
+    "design": "Design",
+    "auto": "Automatisch",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "expert": "Expertenansicht",
+    "details": "Details zur Erkennung",
+    "session": "Sitzungstyp",
+    "refresh": "Aktualisieren",
+    "working": "Prüfe …",
+    "error": "Aktualisierung fehlgeschlagen. Versuche es erneut.",
+    "preview": "Einstellungsvorschau",
+    "prefs": "App-Einstellungen",
+    "installed": "Erkannt",
+    "no": "Nicht bestätigt",
+    "shell": "Shell-Prozess",
+    "languageHint": "Ändert nicht dein Tastaturlayout.",
+    "searchHint": "Die Suche versteht auch englische Begriffe.",
+    "back": "Zurück zur Übersicht",
+    "services": "Laufende Systemdienste",
+    "battery": "Akkugerät"
+  }
+}

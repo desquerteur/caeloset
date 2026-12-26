@@ -1,0 +1,6 @@
+/target/
+*.user
+.env
+.env.*
+__pycache__/
+*.log
