@@ -1,6 +1,6 @@
 # CaeloSet — Roadmap
 
-Phase 1 is in progress. See [feature status](FEATURES.md) for what has actually been checked.
+Phase 1 passed its headless foundation checks. Live Hyprland and Caelestia validation remains open; this is not a release. See [feature status](FEATURES.md) for what has actually been checked.
 
 | Phase | Deliverable and exit check |
 |---|---|

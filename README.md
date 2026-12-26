@@ -10,7 +10,7 @@ The first installable build and subsequent versions will appear under [GitHub Re
 
 ## Development checks
 
-Use an isolated Linux environment with Rust 1.89 or newer (check resolved dependency requirements), Cargo, a C++17 compiler and shared Qt 6.5+ development tools with Qt Core, Gui, Qml, Quick, Quick Controls, Layouts and QtCore QML imports. Prefer the current supported Qt 6 release. Python 3.11+ is needed only for the source audit. No helper installation is required to open the UI.
+Use an isolated Linux environment with Rust 1.89 or newer (check resolved dependency requirements), Cargo, a C++17 compiler and shared Qt 6.5+ development tools with Qt Core, Gui, Qml, Quick, Quick Controls, Layouts and QtCore QML imports. Prefer the current supported Qt 6 release. Python 3.11+ runs the source audit and UI test scripts. No helper installation is required to open the UI.
 
 1. Run `python3 tools/check_sources.py` for catalogue, manifest, policy and reference checks.
 2. Use the committed `Cargo.lock` for repeatable dependency resolution. Run `cargo deny check licenses` using cargo-deny; inspect native libraries and plugins separately.
