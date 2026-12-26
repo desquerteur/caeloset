@@ -6,6 +6,7 @@ pub mod delivery;
 pub mod check;
 pub mod transfer;
 pub mod package;
+pub mod transaction;
 
 const PACKAGE_LIMIT: u64 = 268435456;
 

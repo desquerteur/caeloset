@@ -22,9 +22,11 @@ Only in an authorized throwaway guest, use a separately provisioned public keyri
 
 Provide the unsigned review inputs with separate signatures in `/var/lib/caeloset-trial`: `caeloset-preview.json` and `caeloset-preview-0.1.0preview.2-1-x86_64.pkg.tar.zst`, each with a matching `.sig` and an unrelated signer's `.foreign.sig`. As the unprivileged test user run `CAELOSET_SIGNED_TRIAL=1 cargo test --locked -p caeloset-core -- --ignored --exact preview::delivery::tests::signed_trial_artifacts`. Require one passing test, not zero. This exercises verification, not installation. No production trust or proof of an in-app upgrade follows from a fixture test.
 
-### Transaction contract (mock only)
+### Transaction contract (not enabled)
 
-Run `python3 -B tests/test_preview_transaction.py` for the expected same-transaction behavior. The fixture never launches pacman. It requires the same locked handle, original sender, exact package, versions, digest and explicit confirmation. A changed plan, another transaction, lost authorization, disconnect or timeout must cancel. A separate printout, a terminal prompt or a hook alone does not establish this contract. No production backend has been approved.
+The [independent Arch worker](standalone/arch-transaction/README.md) is source for review, not part of the MIT app package. Its linked executable requires GPL-2.0-or-later distribution. The [MIT protocol endpoint](core/src/preview/transaction.rs) does not launch the worker. The [isolated trial](standalone/arch-transaction/TRIAL.md) and live integration are pending.
+
+Run `python3 -B tests/test_arch_worker_contract.py` for synthetic protocol vectors and source checks, then `python3 -B tests/test_preview_transaction.py` for the expected same-transaction behavior. The fixture never launches pacman. It requires the same locked handle, original sender, exact package, versions, digest and explicit confirmation. A changed plan, another transaction, lost authorization, disconnect or timeout must cancel. A separate printout, a terminal prompt or a hook alone does not establish this contract. No production backend has been approved.
 
 ### Preview transition trial
 

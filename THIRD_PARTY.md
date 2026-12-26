@@ -17,4 +17,6 @@ Phase 2 source, 2026-12-26. No binary, bundled library, icon or font distributio
 | [bsdtar](https://man.archlinux.org/man/bsdtar.1.en) | Distro libarchive tool | External executable only. Reads signed package metadata to stdout; no archive library linkage or redistribution. |
 | [cargo-deny](https://embarkstudios.github.io/cargo-deny/) | Developer tool, not bundled | MIT OR Apache-2.0; run the allowlist in deny.toml, review failures rather than broadening the list automatically. |
 
+The separate `standalone/arch-transaction` build uses [libalpm](https://archlinux.org/packages/core/x86_64/pacman/) and [pacutils](https://archlinux.org/packages/extra/x86_64/pacutils/). Original sources remain MIT; distribute the linked worker separately under GPL-2.0-or-later with full notices, licence texts and corresponding source, including required build and installation inputs. It is not part of the application package or its dependency graph.
+
 No shell or GPL project source imported. OpenRGB (GPLv2), Monique, pacman, paru/yay and chwd are potential separately installed external programs only. Check actual versions and licences before enabling optional integrations. System fonts only. Keep the applicable copyright and licence notices with every distributed component.

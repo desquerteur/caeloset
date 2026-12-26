@@ -14,7 +14,7 @@ CachyOS first, Hyprland + Caelestia as first acceptance target. Detect composito
 
 **Recommendation: thin CXX-Qt bridge.** Expose view models and async job state as QObjects; run blocking work off the Qt GUI thread and marshal results back. A Rust session D-Bus façade for every action would isolate crashes and builds, but adds IPC contracts and lifecycle/recovery work even for ordinary reads. Reconsider if Phase 1 build/lifecycle tests fail. The background service and privileged D-Bus boundary stay separate either way. See [CXX-Qt](https://github.com/KDAB/cxx-qt) and [Qt D-Bus](https://doc.qt.io/qt-6/qdbusconnection.html).
 
-Qt is dynamically linked through LGPL-available distro modules; verify exact modules/plugins before release and observe [Qt LGPL obligations](https://www.qt.io/development/open-source-lgpl-obligations). No GPL source reuse, linking (including libalpm), or bundling GPL tools. See [inventory](THIRD_PARTY.md).
+Qt is dynamically linked through LGPL-available distro modules; verify exact modules/plugins before release and observe [Qt LGPL obligations](https://www.qt.io/development/open-source-lgpl-obligations). No GPL source reuse, linking (including libalpm), or bundling GPL tools in the app or D-Bus broker. Only the [separately built transaction worker](standalone/arch-transaction/README.md) may link libalpm; it is independently installed and the linked work is distributed under GPL-2.0-or-later. See [inventory](THIRD_PARTY.md).
 
 ## Feature contract
 
