@@ -48,15 +48,19 @@ def main():
         "XDG_CACHE_HOME": str(PROFILE / "cache"), "XDG_DATA_HOME": str(PROFILE / "data"),
         "XDG_STATE_HOME": str(PROFILE / "state"), "QML_DISABLE_DISK_CACHE": "1",
         "QT_QPA_PLATFORM": "offscreen", "QT_QUICK_BACKEND": "software",
+        # Some Qt builds otherwise send the test markers only to journald.
+        "QT_FORCE_STDERR_LOGGING": "1",
         "CAELOSET_STARTUP_CHECK": "1", "CAELOSET_PREFERENCE_CHECK": step,
     }
     run = subprocess.run([str(APP)], env=env, cwd=PROFILE, timeout=30, text=True,
-                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace")
     print(run.stdout, end="")
+    print(f"Application exit: {run.returncode}")
     require(run.returncode == 0 and run.stdout.count("CAELOSET_STARTUP_OK") == 1
-            and f"CAELOSET_PREFERENCES_OK {step}" in run.stdout, "startup or preference check")
+            and run.stdout.count(f"CAELOSET_PREFERENCES_OK {step}") == 1,
+            "startup or preference check")
     require(not any(term in run.stdout for term in
-                    ("TypeError", "ReferenceError", "Binding loop", "Cannot assign",
+                    ("CAELOSET_STARTUP_FAILED", "TypeError", "ReferenceError", "Binding loop", "Cannot assign",
                      "Only binding to one of multiple key bindings")), "Qt diagnostic")
     values = list(snapshot().values())
     require(len(values) == 1, "expected exactly one preferences file")

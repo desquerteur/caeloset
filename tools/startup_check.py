@@ -25,6 +25,8 @@ def main():
             "XDG_DATA_HOME": home + "/data",
             "XDG_STATE_HOME": home + "/state",
             "QT_QPA_PLATFORM": "offscreen",
+            # Some Qt builds otherwise send the test markers only to journald.
+            "QT_FORCE_STDERR_LOGGING": "1",
             "QT_QUICK_BACKEND": "software",
             "QML_DISABLE_DISK_CACHE": "1",
             "CAELOSET_STARTUP_CHECK": "1",
@@ -37,6 +39,7 @@ def main():
         except subprocess.TimeoutExpired:
             raise SystemExit("FAIL: startup did not exit within 30 seconds.")
         print(run.stdout, end="")
+        print(f"Application exit: {run.returncode}")
         if run.returncode != 0:
             raise SystemExit(f"FAIL: application exit {run.returncode}")
         if run.stdout.count("CAELOSET_STARTUP_OK") != 1:
