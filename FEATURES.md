@@ -1,6 +1,6 @@
 # CaeloSet — implementation record
 
-Updated 2026-12-26. **Source** means written, without a behavior-specific runtime check. **Verified** requires a recorded test result and platform. **Planned** does not imply support. Update this ledger in the same change as every implementation, including limitations and how it was checked.
+Updated 2026-12-30. **Source** means written, without a behavior-specific runtime check. **Verified** requires a recorded test result and platform. **Planned** does not imply support. Update this ledger in the same change as every implementation, including limitations and how it was checked.
 
 | Area | State | Implementation / remaining work |
 |---|---|---|
@@ -15,6 +15,7 @@ Updated 2026-12-26. **Source** means written, without a behavior-specific runtim
 | Tests | Partial | [Source audit](tools/check_sources.py) and UI smoke passed at the revision below. The Rust unit tests, helper compilation and private-bus fixture passed on CachyOS Server. The [Qt Quick fixture](tools/check_quick.py) for keyboard search and failure handling and the [mock authority test](helper/src/private_bus.rs) passed with the limitations below. Assistive technology and real hardware remain open. |
 | Sound inventory | Source, Phase 2 | [Audio worker](app/src/pulse.cpp) reads the local Pulse socket on opening Sound or refreshing. Lists output devices, non-monitor inputs and individual playback streams with levels, default devices, muted and paused states. No writes, remote servers or monitoring of media titles. Qt fixture added, virtual audio verification pending. |
 | App mixer | Source: policy only | [Playback model](core/src/audio.rs) plans volume changes for one stream, checks its identity and channel levels again before dispatch and compares observed levels afterwards. Three numerical tests passed at c328feb without audio services. No write backend or working slider yet; device isolation still requires a live test. |
+| Update restart recovery | Standalone model only | [Restart scenarios](tests/test_restart_recovery.cjs) simulate app or helper restarts with in-memory snapshots. The only action is to check status. Matching records leave the outcome open, even after a simulated commit. No persistent storage, live communication or package operation. |
 | Update confirmation | Inactive simulation | 14 Node tests passed against the [client](app/qml/ReviewFlow.js) and [fake broker](tests/quick/MockReview.js), including refusal, replay, owner loss, expiry and uncertain delivery. The [Qt sheet](app/qml/ReviewSheet.qml) and Quick test are unexecuted. No real D-Bus update call, policy, signature change, worker launch or install action. |
 | Independent Arch worker | Source only | [Standalone process](standalone/arch-transaction/README.md) checks the prepared ALPM add/remove lists under the same transaction lock before and after consent. [MIT protocol endpoint](core/src/preview/transaction.rs) binds a one-shot reply to the plan and sender. A failed send is not a cancellation; even EOF after sending requires child status and installed-state checks. No launch path, live authorization, installation, native build or signed update verified. [Trial gates](standalone/arch-transaction/TRIAL.md). |
 | Transaction contract | Mock only | Five [protocol and source checks](tests/test_arch_worker_contract.py) and seven [model tests](tests/test_preview_transaction.py) passed without package-manager access. They specify one-shot consent and cancellation on plan, sender, lock or handle changes. They do not test pacman or any installation backend. |
@@ -31,6 +32,10 @@ Updated 2026-12-26. **Source** means written, without a behavior-specific runtim
 | Other settings | Planned | See [roadmap](ROADMAP.md). Searchability is not implementation. |
 
 ## Validation record
+
+**Evidence availability, 2026-12-30.** The internal records behind the December 26 checks are only on the original workstation and are not available for review. The summaries below describe the revisions tested at the time. No records were reconstructed or tests rerun for this update.
+
+**[0822e74](https://github.com/desquerteur/caeloset/commit/0822e74864c7d20e9fa5d6521680379b00eca324), source review only.** The restart model checks for stale replies and missing or inconsistent records. It assumes a fresh channel on reconnect and cannot detect both snapshots rolling back together. It does not establish recovery in the app or verify installation.
 
 **Native validation of [42eab90](https://github.com/desquerteur/caeloset/commit/42eab90b6b5ccc7acdbe5951eed14e2c8e8aba91), 2026-12-26: stopped before provisioning, natively untested.** The archive and all 60 input checksums matched. The test host was unreachable, so its availability and resource limits could not be verified. No guest was created. The C worker was not compiled or inspected, and the Rust, private-bus and Qt Quick checks did not run. There is no test exit status. The earlier JavaScript and Python checks do not establish native behavior. In-app installation remains disabled.
 
