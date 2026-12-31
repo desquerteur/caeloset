@@ -23,6 +23,17 @@ def snapshot():
     }
 
 
+def finish_launch(receipt, before):
+    after = snapshot()
+    require(len(after) == 1, "expected exactly one preferences file")
+    if before is None:
+        with receipt.open("x", encoding="ascii") as stream:
+            stream.write(next(iter(after.values())))
+    else:
+        require(after == before and list(after.values()) == [receipt.read_text(encoding="ascii")],
+                "preferences or receipt changed during relaunch")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("save", "load", "removed"))
@@ -34,8 +45,9 @@ def main():
     require(PROFILE.stat().st_uid == os.getuid() and not PROFILE.stat().st_mode & 0o077,
             "profile must be private")
     receipt = PROFILE / "prefs.sha256"
-    if step != "save":
-        require(len(snapshot()) == 1 and list(snapshot().values()) == [receipt.read_text()],
+    before = None if step == "save" else snapshot()
+    if before is not None:
+        require(len(before) == 1 and list(before.values()) == [receipt.read_text(encoding="ascii")],
                 "preferences were modified between launches")
     if step == "removed":
         require(not APP.exists() and not APP.is_symlink(), "executable still installed")
@@ -62,9 +74,7 @@ def main():
     require(not any(term in run.stdout for term in
                     ("CAELOSET_STARTUP_FAILED", "TypeError", "ReferenceError", "Binding loop", "Cannot assign",
                      "Only binding to one of multiple key bindings")), "Qt diagnostic")
-    values = list(snapshot().values())
-    require(len(values) == 1, "expected exactly one preferences file")
-    receipt.write_text(values[0])
+    finish_launch(receipt, before)
     print(f"PASS: installed application {step} in private profile")
 
 
