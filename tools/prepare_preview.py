@@ -66,9 +66,14 @@ def manifest(revision, package, notes_en, notes_de):
     data = {"schema": "caeloset-preview-v1", "target": "cachyos-x86_64",
             "version": f"0.1.0-preview.{revision}", "sha256": sha(package), "size": size,
             "notes_en": notes_en, "notes_de": notes_de}
+    # Escaping quotes and backslashes can exceed the client's manifest limit
+    # even when both release notes pass their individual UTF-8 checks.
+    payload = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    if len(payload) > 16384:
+        raise SystemExit("Manifest exceeds 16384 bytes. Shorten the release notes.")
     output = package.with_name("caeloset-preview.json")
     with output.open("xb") as stream:
-        stream.write(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+        stream.write(payload)
     print(data["sha256"], sha(output))
 
 
